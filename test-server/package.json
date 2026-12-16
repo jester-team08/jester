@@ -1,0 +1,13 @@
+{
+  "name": "jester-test-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small target website the personas test against (local and staging).",
+  "scripts": {
+    "start": "node server.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
