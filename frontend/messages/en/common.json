@@ -1,0 +1,43 @@
+{
+  "appName": "Jester",
+  "nav": { "tests": "Tests", "personas": "Personas", "menu": "Main menu" },
+  "workspace": {
+    "label": "Workspace",
+    "personal": "{name}'s workspace",
+    "team": "{name} (team)",
+    "switch": "Switch workspace"
+  },
+  "language": { "label": "Language", "en": "English", "tr": "Türkçe" },
+  "demo": {
+    "menu": "Demo",
+    "demoAccount": "Demo account (data set D1)",
+    "emptyAccount": "Empty demo account (data set D0)",
+    "reset": "Reset demo data",
+    "resetDone": "Demo data was loaded again.",
+    "current": "Current"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "remove": "Remove",
+    "add": "Add",
+    "more": "More actions for {name}",
+    "back": "Back"
+  },
+  "counter": "{n} / {max}",
+  "loading": "Loading…",
+  "saving": "Saving…",
+  "errors": {
+    "internal": "Something went wrong on our side and your change was not saved. Please try again. If it happens again, give the team this reference number: {ref}",
+    "network": "Jester could not reach the server. Check your connection and try again.",
+    "notFound": "This item does not exist or you cannot open it.",
+    "unknown": "The action could not be completed. Please try again."
+  },
+  "summary": "The {item} was not saved. Check these fields: {fields}.",
+  "items": { "persona": "persona", "test": "test" },
+  "notFoundPage": { "title": "Page not found", "back": "Go to Tests" }
+}

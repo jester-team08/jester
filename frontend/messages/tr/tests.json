@@ -1,0 +1,173 @@
+{
+  "list": {
+    "title": "Testler",
+    "subtitle": "Bu çalışma alanının kayıtlı testleri. Hedef URL'yi kontrol etmek için bir testi başlatın.",
+    "newTest": "Yeni test",
+    "emptyTitle": "Henüz test yok",
+    "emptyText": "Bir test oluşturun: test edilecek sayfayı, sade bir dille hedefi ve bunu deneyecek personaları girin.",
+    "columns": { "name": "Test adı", "targetUrl": "Hedef URL", "project": "Proje", "viewport": "Görüntü alanı", "personas": "Personalar", "actions": "İşlemler" },
+    "start": "Testi başlat"
+  },
+  "menu": { "edit": "Düzenle", "duplicate": "Kopyala", "delete": "Sil" },
+  "toast": {
+    "saved": "Test kaydedildi: {name}",
+    "updated": "Değişiklikler kaydedildi: {name}",
+    "duplicated": "Test kopyalandı: {name}. Giriş bilgileri kopyalanmadı; bunları Testi düzenle ekranında girebilirsiniz.",
+    "deleted": "Test silindi: {name}"
+  },
+  "delete": {
+    "title": "Testi sil",
+    "text": "“{name}” testi silinsin mi? Kontrol noktaları, ayarları, giriş bilgileri ve ek dosyaları da silinir. Bu işlem geri alınamaz.",
+    "confirm": "Testi sil"
+  },
+  "viewport": { "mobile": "Mobil", "tablet": "Tablet", "desktop": "Masaüstü" },
+  "form": {
+    "titleNew": "Test oluştur",
+    "titleEdit": "Testi düzenle",
+    "breadcrumb": "Testler",
+    "detailsSection": "Test ayrıntıları",
+    "detailsSummary": "{name} · {url} · {viewport} · {personas} persona · {checkpoints} kontrol noktası",
+    "name": "Test adı",
+    "namePlaceholder": "ör. Kayıt akışı",
+    "project": "Proje",
+    "projectHelp": "Test bu projeye kaydedilir.",
+    "targetUrl": "Hedef URL",
+    "targetUrlPlaceholder": "https://myapp.com/signup",
+    "targetUrlHelp": "Personaların başladığı sayfa. http:// veya https:// ile başlar.",
+    "goal": "Hedef",
+    "goalPlaceholder": "ör. E-posta adresiyle bir hesap oluşturup kontrol paneline ulaşmak.",
+    "goalHelp": "Personalar ne yapmaya çalışmalı? 10 ile 500 karakter arası.",
+    "successCondition": "Başarı koşulu",
+    "successPlaceholder": "ör. Kontrol paneli “Hoş geldiniz” mesajını ve kullanıcının adını gösterir.",
+    "successHelp": "Hedefe ulaşıldığında sayfanın gösterdiği şey. Örnek: “Sipariş onay sayfası bir sipariş numarası gösterir.”",
+    "checkpoints": "Kontrol noktaları (isteğe bağlı)",
+    "checkpointsHelp": "Hedefe giden yoldaki adımlar, sırasıyla. Her biri en fazla 200 karakter.",
+    "checkpointPlaceholder": "ör. Kayıt formu görüntülenir",
+    "checkpointLabel": "Kontrol noktası {n}",
+    "addCheckpoint": "Kontrol noktası ekle",
+    "checkpointLimit": "5 kontrol noktası eklediniz; bir test için sınır budur",
+    "moveUp": "{n}. kontrol noktasını yukarı taşı",
+    "moveDown": "{n}. kontrol noktasını aşağı taşı",
+    "removeCheckpoint": "{n}. kontrol noktasını kaldır",
+    "viewport": "Görüntü alanı",
+    "viewportHelp": "Çalıştırmalardaki tarayıcı boyutu: mobil 390 × 844, tablet 820 × 1180, masaüstü 1440 × 900.",
+    "personas": "Personalar",
+    "personasCounter": "{n} / 10 seçildi",
+    "personasHelp": "Bir test için en fazla 10 persona seçebilirsiniz.",
+    "personasEmpty": "Henüz persona seçilmedi.",
+    "selectPersonas": "Persona seç",
+    "generatePersonas": "Rastgele persona üret",
+    "removePersona": "{name} personasını testten çıkar",
+    "generatedLabel": "üretildi",
+    "save": "Testi kaydet",
+    "saveChanges": "Değişiklikleri kaydet",
+    "fields": {
+      "name": "Test adı", "projectId": "Proje", "targetUrl": "Hedef URL", "goal": "Hedef",
+      "successCondition": "Başarı koşulu", "checkpoints": "Kontrol noktaları", "viewport": "Görüntü alanı",
+      "personas": "Personalar", "username": "Kullanıcı adı", "password": "Parola"
+    },
+    "errors": {
+      "name": "En fazla 80 karakterlik bir test adı girin",
+      "projectId": "Bir proje seçin",
+      "targetUrl": "http:// veya https:// ile başlayan tam bir URL girin",
+      "goal": "Hedef 10 ile 500 karakter arasında olmalıdır",
+      "successCondition": "Başarı koşulu 10 ile 300 karakter arasında olmalıdır",
+      "checkpoints": "Her kontrol noktası 1 ile 200 karakter arasında olmalıdır",
+      "viewport": "Bir görüntü alanı seçin",
+      "personas": "En az bir persona seçin",
+      "username": "Bir kullanıcı adı girin",
+      "password": "Bir parola girin"
+    }
+  },
+  "advanced": {
+    "title": "Gelişmiş ayarlar",
+    "subtitle": "Giriş bilgileri, izin verilen alan adları, test ayarları, ek dosyalar",
+    "credentials": {
+      "title": "Giriş bilgileri (isteğe bağlı)",
+      "help": "Yalnızca ürününüze giriş yapmak için kullanılır. Yapay zekâ kullanıcı adını ve parolayı hiçbir zaman görmez.",
+      "username": "Kullanıcı adı",
+      "usernamePlaceholder": "ör. tester@example.com",
+      "password": "Parola",
+      "passwordNote": "Kaydedilen parola bir daha asla gösterilmez.",
+      "saved": "(kaydedildi)",
+      "change": "Değiştir",
+      "remove": "Kaldır",
+      "removeNote": "Giriş bilgileri, değişiklikleri kaydettiğinizde kaldırılır.",
+      "undo": "Koru"
+    },
+    "domains": {
+      "title": "İzin verilen alan adları",
+      "help": "Akışınızın ihtiyaç duyduğu diğer alan adları, örneğin bir oturum açma sağlayıcısı. Bir alan adı, alt alan adlarına da izin verir.",
+      "alwaysAllowed": "her zaman izinli",
+      "addLabel": "Alan adı ekle",
+      "placeholder": "ör. auth.example.com",
+      "add": "Ekle",
+      "removeDomain": "{host} alan adını kaldır",
+      "reasons": {
+        "host_has_scheme_port_or_path": "https://, port veya yol olmadan yalnızca ana makine adını girin",
+        "invalid_host": "Bu geçerli bir ana makine adı değil",
+        "already_allowed": "Bu alan adına zaten izin veriliyor"
+      }
+    },
+    "settings": {
+      "title": "Test ayarları",
+      "formSubmission": "Form gönderimine izin ver",
+      "formNote": "Ödemeler ve korumalı işlemler, bu ayar ne olursa olsun her zaman engellenir.",
+      "extraCoverage": "Ek kapsam",
+      "extraHelp": "Her çalıştırmadan sonra personaya çalıştırması hakkında sorular sorulur.",
+      "video": "Video kaydet",
+      "videoHelp": "Her çalıştırmanın videosunu kaydeder.",
+      "on": "Açık",
+      "off": "Kapalı",
+      "notes": {
+        "extra_coverage_quota": "Bu testin her çalıştırması ek test kotası kullanacak",
+        "video_quota": "Bu testin her çalıştırması video kaydı için 1 ek kredi kullanacak"
+      },
+      "credits": "Bu testin her çalıştırması toplam {credits} kredi kullanacak."
+    },
+    "fixtures": {
+      "title": "Ek dosyalar (isteğe bağlı)",
+      "help": "Personaların yükleme formlarında kullanabileceği dosyalar. En fazla 5 dosya, her biri 10 MB. Çalıştırılabilir dosyalara izin verilmez.",
+      "choose": "Dosya seç",
+      "uploading": "Yükleniyor…",
+      "limit": "5 dosya eklediniz; bir test için sınır budur",
+      "removeFile": "{name} dosyasını kaldır",
+      "reasons": {
+        "executable_file": "{name}: çalıştırılabilir dosyalara izin verilmez",
+        "file_too_large": "{name}: dosya 10 MB'tan büyük",
+        "fixture_limit": "{name}: bir testte en fazla 5 ek dosya olabilir",
+        "duplicate_file_name": "{name}: bu adda bir dosya zaten ekli",
+        "empty_file": "{name}: dosya boş",
+        "invalid_file_name": "{name}: dosya adı geçerli değil"
+      }
+    }
+  },
+  "start": {
+    "checkingTitle": "Hedef URL kontrol ediliyor",
+    "checkingText": "Jester {url} adresine bir istek gönderiyor. Bu işlem 30 saniye kadar sürebilir.",
+    "passedTitle": "Hedef URL kontrolü başarılı",
+    "passedText": "“{name}” testi çalıştırılmaya hazır.",
+    "versionNote": "Bir testi personalarla çalıştırmak bu sürümün kapsamında değil, bu yüzden hiçbir persona çalıştırılmaz.",
+    "readyTitle": "Test çalıştırılmaya hazır",
+    "refusedTitle": "Test başlatılmadı",
+    "warningTitle": "Hedef URL bir hatayla yanıt verdi",
+    "warningText": "Sayfa “{statusText}” ({status}) yanıtını verdi. Hedef URL'yi kontrol edin ya da testi yine de başlatın.",
+    "startAnyway": "Yine de başlat",
+    "editTest": "Testi düzenle",
+    "reasons": {
+      "dns": "Ana makine adı çözümlenemedi. Hedef URL'deki alan adını kontrol edin.",
+      "connection": "Hedef URL'ye bağlantı kurulamadı.",
+      "tls": "Hedef URL ile güvenli bağlantı (TLS el sıkışması) kurulamadı.",
+      "timeout": "30 saniye içinde yanıt gelmedi.",
+      "server_error": "Sunucu bir hatayla yanıt verdi ({status}).",
+      "private_address": "Hedef URL özel bir ağ adresini gösteriyor.",
+      "local_test": "Bu yerel bir test. Yerel testler, sonraki bir sürümde gelecek olan Jester CLI ile başlatılır.",
+      "invalid_url": "Hedef URL geçerli değil."
+    },
+    "status": {
+      "400": "Hatalı istek", "401": "Yetkisiz", "403": "Erişim engellendi", "404": "Sayfa bulunamadı",
+      "405": "Yönteme izin verilmiyor", "408": "İstek zaman aşımı", "410": "Artık yok", "429": "Çok fazla istek",
+      "other": "İstemci hatası"
+    }
+  }
+}
