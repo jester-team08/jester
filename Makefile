@@ -31,5 +31,5 @@ contract:      ## OpenAPI from FastAPI -> contract/openapi.json -> frontend/lib/
 	cd backend && uv run python scripts/export_openapi.py
 	cd frontend && pnpm contract
 
-deploy:        ## Staging deploy (filled in by the AWS staging task)
-	@echo "deploy: not configured yet (see AWS staging task)" && exit 1
+deploy:        ## Deploy origin/develop to staging (STAGING_HOST, STAGING_KEY; see docs/staging.md)
+	bash deploy/deploy.sh $(REF)
