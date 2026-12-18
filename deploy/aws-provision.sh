@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time creation of the staging resources in eu-central-1 (SDD 1.3, first increment parts only).
+# One-time creation of the staging resources in eu-north-1 (SDD 1.3, first increment parts only).
 # Run once with the IAM deploy user's credentials (aws configure --profile jester).
 #   AWS_PROFILE=jester SSH_CIDRS="1.2.3.4/32,5.6.7.8/32" BUDGET_EMAIL=team@example.com deploy/aws-provision.sh
 # Prints the values for ~/jester/.env on the server. Secrets are written to ~/.jester-staging/, never the repo.
@@ -8,7 +8,7 @@
 # 20 GB EBS + 20 GB RDS storage stay within the free allowance.
 set -euo pipefail
 
-export AWS_REGION="${AWS_REGION:-eu-central-1}"
+export AWS_REGION="${AWS_REGION:-eu-north-1}"
 NAME=jester-staging
 BUCKET="${BUCKET:-jester-recordings-staging}"
 SSH_CIDRS="${SSH_CIDRS:?comma-separated team IPs for SSH, e.g. 1.2.3.4/32}"

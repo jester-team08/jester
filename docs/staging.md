@@ -1,4 +1,4 @@
-# Staging (AWS Frankfurt, eu-central-1)
+# Staging (AWS Stockholm, eu-north-1)
 
 SDD 1.3 minus the parts the first increment does not use: one EC2 host runs Caddy, api, web and
 the test server with Docker Compose; PostgreSQL is RDS and files go to S3 through the instance role.
@@ -11,12 +11,16 @@ the test server with Docker Compose; PostgreSQL is RDS and files go to S3 throug
 | HTTPS | Caddy + Let's Encrypt on sslip.io names: `jester.<ip>.sslip.io`, `ts.<ip>.sslip.io` |
 | Cost | Free plan account (credits); budget alert USD 10/month |
 
-## 1. Account (console, once, account owner)
-1. Create the AWS account on the **Free plan** (someone who never had an AWS account).
-2. Root user: enable MFA, then stop using root.
-3. IAM user `jester-deploy` with console + access key; attach `AdministratorAccess` for the
-   one-time setup (narrow it after the first increment). Enable MFA on it.
-4. `aws configure --profile jester` with that access key, region `eu-central-1`.
+## 1. Account (once)
+The account uses AWS's new sign-up (settings.aws.com, "project" structure). Selin owns it:
+- There is no root user. Team members are invited by e-mail and get admin rights.
+- IAM users work only for the CLI (no console login). Each admin creates an access key
+  for themselves.
+- The region is assigned from the billing address: Turkey gets **Stockholm (eu-north-1)**,
+  not Frankfurt. SDD 1.3 says Frankfurt; it is corrected in SDD v2.
+
+On the machine that runs the scripts: `aws configure --profile jester` with your access key,
+region `eu-north-1`.
 
 ## 2. Create the resources (once)
 ```bash
