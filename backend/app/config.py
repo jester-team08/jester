@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     s3_access_key: str = "jester"
     s3_secret_key: str = "jester-secret"
     cors_origins: list[str] = ["http://localhost:3000"]
+    # Demo target site; its host skips the private-address rule of the target URL check
+    test_server_url: str = "http://localhost:4000"
 
 
 settings = Settings()

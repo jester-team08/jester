@@ -27,6 +27,7 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://jester:jester@db:5432/jester}
       S3_ENDPOINT_URL: http://minio:9000
+      TEST_SERVER_URL: ${TEST_SERVER_URL_INTERNAL:-http://test-server:4000}
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }
