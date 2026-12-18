@@ -1,37 +1,41 @@
 #!/bin/bash
 # One-time creation of the staging resources in eu-north-1 (SDD 1.3, first increment parts only).
 # Run once with the IAM deploy user's credentials (aws configure --profile jester).
-#   AWS_PROFILE=jester SSH_CIDRS="1.2.3.4/32,5.6.7.8/32" BUDGET_EMAIL=team@example.com deploy/aws-provision.sh
+#   AWS_PROFILE=jester SSH_CIDRS="1.2.3.4/32,5.6.7.8/32" BUDGET_EMAILS="a@x.com,b@y.com" deploy/aws-provision.sh
 # Prints the values for ~/jester/.env on the server. Secrets are written to ~/.jester-staging/, never the repo.
 #
-# Free plan notes: EC2 t3.small and RDS db.t4g.micro are Free plan eligible (credits apply);
-# 20 GB EBS + 20 GB RDS storage stay within the free allowance.
+# Free plan: everything below is paid from the USD 100 credits (about USD 35/month in eu-north-1:
+# EC2 t3.small ~16, RDS db.t4g.micro + 20 GB ~15, public IPv4 ~4). A Free plan account is never
+# charged; when credits run out AWS stops the resources until the plan is upgraded.
 set -euo pipefail
 
 export AWS_REGION="${AWS_REGION:-eu-north-1}"
 NAME=jester-staging
 BUCKET="${BUCKET:-jester-recordings-staging}"
 SSH_CIDRS="${SSH_CIDRS:?comma-separated team IPs for SSH, e.g. 1.2.3.4/32}"
-BUDGET_EMAIL="${BUDGET_EMAIL:?e-mail for the USD 10 budget alert}"
+BUDGET_EMAILS="${BUDGET_EMAILS:?comma-separated e-mails for the budget alerts}"
+BUDGET_USD="${BUDGET_USD:-35}"
 SECRETS="$HOME/.jester-staging"
 mkdir -p "$SECRETS" && chmod 700 "$SECRETS"
-HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "$(dirname "$0")"  # user-data is read as file://bootstrap-ec2.sh
 
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 VPC=$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)
 echo "account $ACCOUNT, default VPC $VPC, region $AWS_REGION"
 
-# --- Budget alert (USD 10, e-mail at 80% actual and 100% forecast) ---
+# --- Budget: gross monthly usage before credits, so the alerts show how fast credits go ---
+SUBS=$(python -c "import sys,json;print(json.dumps([{'SubscriptionType':'EMAIL','Address':a.strip()} for a in sys.argv[1].split(',')]))" "$BUDGET_EMAILS")
+NOTE() { echo "{\"Notification\":{\"NotificationType\":\"$1\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":$2,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":$SUBS}"; }
 aws budgets create-budget --account-id "$ACCOUNT" \
-  --budget "{\"BudgetName\":\"$NAME\",\"BudgetLimit\":{\"Amount\":\"10\",\"Unit\":\"USD\"},\"TimeUnit\":\"MONTHLY\",\"BudgetType\":\"COST\"}" \
-  --notifications-with-subscribers "[
-    {\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":80,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$BUDGET_EMAIL\"}]},
-    {\"Notification\":{\"NotificationType\":\"FORECASTED\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":100,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$BUDGET_EMAIL\"}]}]" \
+  --budget "{\"BudgetName\":\"$NAME\",\"BudgetLimit\":{\"Amount\":\"$BUDGET_USD\",\"Unit\":\"USD\"},\"TimeUnit\":\"MONTHLY\",\"BudgetType\":\"COST\",\"CostTypes\":{\"IncludeCredit\":false,\"IncludeRefund\":false}}" \
+  --notifications-with-subscribers "[$(NOTE ACTUAL 50),$(NOTE ACTUAL 80),$(NOTE FORECASTED 100)]" \
   || echo "budget exists, skipped"
 
 # --- S3 bucket: private, encrypted ---
 aws s3api create-bucket --bucket "$BUCKET" \
-  --create-bucket-configuration LocationConstraint="$AWS_REGION" >/dev/null || echo "bucket exists"
+  --create-bucket-configuration LocationConstraint="$AWS_REGION" >/dev/null 2>&1 \
+  || aws s3api head-bucket --bucket "$BUCKET" \
+  || { echo "bucket name $BUCKET is taken by another account; set BUCKET=..."; exit 1; }
 aws s3api put-public-access-block --bucket "$BUCKET" --public-access-block-configuration \
   BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 aws s3api put-bucket-encryption --bucket "$BUCKET" --server-side-encryption-configuration \
@@ -78,7 +82,7 @@ INSTANCE=$(aws ec2 run-instances --image-id "$AMI" --instance-type t3.small --ke
   --security-group-ids "$SG_WEB" --iam-instance-profile Name="$NAME-ec2" \
   --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":20,"VolumeType":"gp3"}}]' \
   --metadata-options HttpTokens=required \
-  --user-data "file://$HERE/bootstrap-ec2.sh" \
+  --user-data file://bootstrap-ec2.sh \
   --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$NAME}]" \
   --query 'Instances[0].InstanceId' --output text)
 aws ec2 wait instance-running --instance-ids "$INSTANCE"
