@@ -27,6 +27,7 @@ BLOCKED_EXTENSIONS = (".exe", ".msi", ".bat", ".cmd", ".sh", ".apk", ".dmg", ".a
 # Random personas (SRS-FR-SET-21)
 OCEAN_MEAN, OCEAN_SD = 50, 20
 MIN_TRAIT_DIFFERENCE, MIN_DIFFERENT_TRAITS = 25, 2
+WORKING_AGE_MIN = 18  # a random persona gets a job only from this age
 
 # Credits per run (SRS-FR-PLT-26): 1, plus 1 for video and 1 for extra coverage
 CREDITS_PER_RUN, EXTRA_COVERAGE_CREDITS, VIDEO_CREDITS = 1, 1, 1
