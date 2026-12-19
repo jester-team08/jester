@@ -23,6 +23,8 @@ _COUNTRY_SET = frozenset(COUNTRY_CODES)
 
 # Values for random personas (SRS-FR-SET-21). Occupation is free text, so random personas
 # draw it from this list; every other attribute is drawn from its allowed values.
+# Changed from the imported build: only personas aged 18 or over get a job from the list, a
+# younger one is a "Student" (before, a 16-year-old could be a dentist).
 RANDOM_OCCUPATIONS = (
     "Accountant",
     "Architect",
@@ -37,7 +39,6 @@ RANDOM_OCCUPATIONS = (
     "Farmer",
     "Graphic designer",
     "Hairdresser",
-    "High school student",
     "Journalist",
     "Lawyer",
     "Librarian",
@@ -55,38 +56,51 @@ RANDOM_OCCUPATIONS = (
     "University student",
     "Waiter",
 )
-RANDOM_FIRST_NAMES = (
+MINOR_OCCUPATION = "Student"
+# Changed from the imported build: first names are grouped by gender, so that a random persona
+# is not shown as, for example, "Careful Kemal, female".
+FEMALE_FIRST_NAMES = (
     "Ada",
-    "Ahmet",
-    "Alex",
     "Ayşe",
-    "Can",
-    "Cem",
-    "Deniz",
-    "Derya",
     "Ece",
     "Elif",
-    "Emre",
     "Eva",
-    "Hakan",
-    "Ivan",
-    "Kemal",
     "Lena",
-    "Leo",
     "Lina",
     "Maria",
-    "Mert",
     "Mia",
-    "Murat",
     "Nora",
-    "Oscar",
     "Selin",
     "Sofia",
-    "Tom",
-    "Yusuf",
     "Zeynep",
     "Zoe",
 )
+MALE_FIRST_NAMES = (
+    "Ahmet",
+    "Can",
+    "Cem",
+    "Emre",
+    "Hakan",
+    "Ivan",
+    "Kemal",
+    "Leo",
+    "Mert",
+    "Murat",
+    "Oscar",
+    "Tom",
+    "Yusuf",
+)
+NEUTRAL_FIRST_NAMES = (
+    "Alex",
+    "Deniz",
+    "Derya",
+)
+RANDOM_FIRST_NAMES: dict[Gender, tuple[str, ...]] = {
+    Gender.female: FEMALE_FIRST_NAMES + NEUTRAL_FIRST_NAMES,
+    Gender.male: MALE_FIRST_NAMES + NEUTRAL_FIRST_NAMES,
+    Gender.non_binary: FEMALE_FIRST_NAMES + MALE_FIRST_NAMES + NEUTRAL_FIRST_NAMES,
+    Gender.prefer_not_to_say: FEMALE_FIRST_NAMES + MALE_FIRST_NAMES + NEUTRAL_FIRST_NAMES,
+}
 # Name prefix from the trait that is furthest from the mean: (low word, high word)
 _TRAIT_WORDS = {
     "openness": ("Cautious", "Curious"),
@@ -165,7 +179,8 @@ class Persona:
     @classmethod
     def generate_random(cls, rng: random.Random | None = None) -> Persona:
         """SRS-FR-SET-21: each OCEAN value from N(50, 20), rounded and clipped to 0-100;
-        every other attribute at random from its allowed values."""
+        every other attribute at random from its allowed values. A persona under 18 gets no
+        job: its occupation is "Student"."""
         r = rng or _rng
         p = cls(source=PersonaSource.generated)
         for trait in TRAITS:
@@ -174,7 +189,9 @@ class Persona:
         p.age = r.randint(limits.AGE_MIN, limits.AGE_MAX)
         p.gender = r.choice(list(Gender))
         p.country = r.choice(COUNTRY_CODES)
-        p.occupation = r.choice(RANDOM_OCCUPATIONS)
+        p.occupation = (
+            r.choice(RANDOM_OCCUPATIONS) if p.age >= limits.WORKING_AGE_MIN else MINOR_OCCUPATION
+        )
         p.usual_device = r.choice(list(Device))
         p.tech_familiarity = r.choice(list(TechFamiliarity))
         p.name = p._random_name(r)
@@ -292,7 +309,8 @@ class Persona:
         trait = max(TRAITS, key=lambda t: abs(int(getattr(self, t)) - limits.OCEAN_MEAN))
         low, high = _TRAIT_WORDS[trait]
         word = high if int(getattr(self, trait)) >= limits.OCEAN_MEAN else low
-        return f"{word} {r.choice(RANDOM_FIRST_NAMES)}"
+        names = RANDOM_FIRST_NAMES[Gender(str(self.gender))]
+        return f"{word} {r.choice(names)}"
 
     def __repr__(self) -> str:  # pragma: no cover - debugging aid
         return f"Persona({self.name!r})"

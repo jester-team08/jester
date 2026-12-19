@@ -1,6 +1,7 @@
 """PersonaService (SDD Figure 19; pseudocode of SDD Section 3.1)."""
 
 import random
+from dataclasses import fields
 
 from app.domain import limits
 from app.domain.enums import PersonaSource
@@ -28,6 +29,10 @@ class PersonaService:
     # UC-09 Build Custom Persona
     def build_persona(self, library: PersonaLibrary, attributes: PersonaAttributes) -> Persona:
         persona = Persona(source=PersonaSource.built)
+        # Changed from the imported build: a value that was not sent is named as invalid
+        # (SRS-FR-SET-27). Before, the defaults of Persona (traits 50, age 30, TR) were saved.
+        for f in fields(attributes):
+            setattr(persona, f.name, None)
         persona.update(attributes)
         errors = persona.validate()
         if errors:
@@ -71,7 +76,13 @@ class PersonaService:
         self.persona_repository.delete(persona)
 
     def save_to_library(self, persona: Persona, library: PersonaLibrary) -> Persona:
-        """ "Save to library" on a generated persona card (UC10-S02)."""
+        """ "Save to library" on a generated persona card (UC10-S02).
+
+        Changed from the imported build: a persona that is already in another library is
+        refused. Before, a team persona was moved out of the team's library.
+        """
+        if persona.library is not None and persona.library.id != library.id:
+            raise Refused("already_in_library")
         persona.save_to_library(library)
         self.persona_repository.save(persona)
         return persona

@@ -16,8 +16,8 @@ All paths start with `/api/v1`. JSON uses camelCase. Enum values are identifiers
 | GET, PUT, DELETE | `/personas/{personaId}` | Read, edit (same checks as build), delete (also removes it from its tests) |
 | POST | `/personas/{personaId}/duplicate` | Copy "Name (copy)" in the same library |
 | POST | `/personas/{personaId}/share-to-team` | `{teamWorkspaceId}` → copy in the team library |
-| POST | `/personas/{personaId}/save-to-library` | `{workspaceId}` → a generated persona joins the library |
-| GET | `/personas/{personaId}/using-tests` | `[{testId, name}]` for the delete confirmation |
+| POST | `/personas/{personaId}/save-to-library` | `{workspaceId}` → a generated persona joins the library; one that is already in another library → 422 `already_in_library` |
+| GET | `/personas/{personaId}/using-tests` | `[{testId, name}]` for the delete confirmation; only tests of the user's own workspaces |
 | GET, POST | `/workspaces/{workspaceId}/tests` | Test list (summaries); create from a test definition |
 | GET, PUT, DELETE | `/tests/{testId}` | Read, edit (same checks as create), delete |
 | POST | `/tests/{testId}/duplicate` | Copy "Name (copy)" without the login credentials |
@@ -36,7 +36,7 @@ All paths start with `/api/v1`. JSON uses camelCase. Enum values are identifiers
 - `422 {"error":"refused","code":"persona_limit","maxAllowed":10}`. Codes: `persona_limit`,
   `too_many_to_generate`, `executable_file`, `file_too_large`, `fixture_limit`,
   `duplicate_file_name`, `empty_file`, `invalid_file_name`, `host_has_scheme_port_or_path`,
-  `invalid_host`, `already_allowed`, `not_in_library`, `running_execution`.
+  `invalid_host`, `already_allowed`, `not_in_library`, `already_in_library`, `running_execution`.
 - `404 {"error":"not_found"}`: not found or not yours, with the same answer (SRS-NFR-SEC-03).
 - `500 {"error":"internal","referenceId":"ERR-7F3K2"}`: details only in the log (SRS-NFR-ERR-01).
 

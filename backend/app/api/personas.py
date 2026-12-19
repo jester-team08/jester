@@ -101,8 +101,13 @@ def save_to_library(persona_id: UUID, body: SaveToLibraryIn, ctx: Ctx) -> Person
 def get_using_tests(persona_id: UUID, ctx: Ctx) -> list[UsingTestOut]:
     """The tests listed in the delete confirmation (UC05-S05)."""
     ctx.persona(persona_id)
+    # Changed from the imported build: only tests in the user's own workspaces are named. Before,
+    # a team persona also showed the private tests of a teammate (SRS-NFR-SEC-03).
+    own = {w.id for w in ctx.user.get_workspaces()}
     return [
-        UsingTestOut(test_id=i, name=n) for i, n, _ in ctx.persona_repo.test_names_using(persona_id)
+        UsingTestOut(test_id=i, name=n)
+        for i, n, ws in ctx.persona_repo.test_names_using(persona_id)
+        if ws in own
     ]
 
 
