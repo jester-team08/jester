@@ -1,0 +1,116 @@
+{
+  "library": {
+    "title": "Personas",
+    "subtitle": "The people who test your product. Each persona has five OCEAN traits and a few demographic attributes.",
+    "myTab": "My personas",
+    "teamTab": "Team personas",
+    "teamLabel": "Team",
+    "build": "Build persona",
+    "generate": "Generate random personas",
+    "emptyTitle": "Your persona library is empty",
+    "emptyText": "Build a persona yourself, or let Jester generate random personas that differ clearly from each other.",
+    "teamEmpty": "The team library has no personas yet. Use Save to team personas on a card in My personas.",
+    "noTeam": "You are not a member of a team."
+  },
+  "card": {
+    "demographics": "{age} · {gender} · {country} · {occupation}",
+    "device": "Usual device: {device} · Tech familiarity: {tech}"
+  },
+  "menu": {
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "saveToTeam": "Save to team personas",
+    "delete": "Delete"
+  },
+  "toast": {
+    "saved": "Persona saved: {name}",
+    "updated": "Persona updated: {name}",
+    "duplicated": "Persona duplicated: {name}",
+    "savedToTeam": "Saved to team personas: {name}",
+    "deleted": "Persona deleted: {name}",
+    "savedToLibrary": "Saved to My personas: {name}"
+  },
+  "delete": {
+    "title": "Delete persona",
+    "used": "“{name}” is used by these tests. Deleting it removes it from them; earlier test runs keep their copy.",
+    "unused": "Delete “{name}”? This cannot be undone.",
+    "confirm": "Delete persona"
+  },
+  "traits": {
+    "openness": { "name": "Openness", "short": "O", "low": "Low: prefers familiar paths", "high": "High: explores new features" },
+    "conscientiousness": { "name": "Conscientiousness", "short": "C", "low": "Low: skims and skips instructions", "high": "High: reads carefully and checks details" },
+    "extraversion": { "name": "Extraversion", "short": "E", "low": "Low: avoids chat and social features", "high": "High: looks for interaction" },
+    "agreeableness": { "name": "Agreeableness", "short": "A", "low": "Low: critical and quick to give up", "high": "High: patient and forgiving" },
+    "neuroticism": { "name": "Neuroticism", "short": "N", "low": "Low: stays calm when errors appear", "high": "High: gets frustrated quickly" }
+  },
+  "gender": { "female": "Female", "male": "Male", "non_binary": "Non-binary", "prefer_not_to_say": "Prefer not to say" },
+  "device": { "phone": "Phone", "tablet": "Tablet", "laptop": "Laptop", "desktop": "Desktop" },
+  "tech": {
+    "tech_native": { "name": "Tech-native", "description": "Uses new apps every day and expects shortcuts." },
+    "experienced": { "name": "Experienced", "description": "Comfortable with common websites and apps." },
+    "inexperienced": { "name": "Inexperienced", "description": "Uses few apps and needs clear guidance." }
+  },
+  "form": {
+    "titleNew": "Build persona",
+    "titleEdit": "Edit persona",
+    "breadcrumb": "Personas",
+    "traitsSection": "Name and OCEAN traits",
+    "name": "Persona name",
+    "namePlaceholder": "e.g. Careful Ayşe",
+    "traitsHelp": "Set each trait from 0 to 100 with the slider or by typing a number.",
+    "demographicsSection": "Demographic attributes",
+    "age": "Age",
+    "ageHelp": "13 to 90",
+    "gender": "Gender",
+    "country": "Country",
+    "selectPlaceholder": "Select…",
+    "occupation": "Occupation",
+    "occupationPlaceholder": "e.g. Accountant",
+    "usualDevice": "Usual device",
+    "deviceNote": "Describes the persona only. The viewport of the test sets the browser size.",
+    "techSection": "Tech familiarity",
+    "save": "Save persona",
+    "fields": {
+      "name": "Persona name", "openness": "Openness", "conscientiousness": "Conscientiousness",
+      "extraversion": "Extraversion", "agreeableness": "Agreeableness", "neuroticism": "Neuroticism",
+      "age": "Age", "gender": "Gender", "country": "Country", "occupation": "Occupation",
+      "usualDevice": "Usual device", "techFamiliarity": "Tech familiarity"
+    },
+    "errors": {
+      "name": "Enter a persona name",
+      "trait": "{trait} must be a whole number from 0 to 100",
+      "age": "Age must be from 13 to 90",
+      "gender": "Select a gender",
+      "country": "Select a country",
+      "occupation": "Enter an occupation of at most 80 characters",
+      "usualDevice": "Select a usual device",
+      "techFamiliarity": "Select a tech familiarity level"
+    }
+  },
+  "select": {
+    "title": "Select personas",
+    "counter": "{n} / 10 selected",
+    "limit": "You have selected 10 personas, the limit for one test",
+    "help": "Tick the personas that should run this test.",
+    "add": "Add to test",
+    "selected": "Selected"
+  },
+  "generate": {
+    "title": "Generate random personas",
+    "number": "Number of personas",
+    "generate": "Generate",
+    "again": "Generate again",
+    "remainingNote": "This test has {selected} of 10 personas, so you can add up to {remaining} more. Random personas differ clearly from each other.",
+    "libraryNote": "Random personas differ clearly from each other. Keep the ones you like with Save to library.",
+    "keptNote": "Generated personas are saved with this test and used again in its later executions until you regenerate them.",
+    "overLimit": "You can generate up to {max} personas for this test, because {selected} of the 10 personas allowed per test are already selected.",
+    "full": "This test already has 10 personas, the limit for one test.",
+    "invalid": "Enter a whole number from 1 to {max}",
+    "regenerate": "Regenerate",
+    "saveToLibrary": "Save to library",
+    "inLibrary": "In My personas",
+    "add": "Add to test",
+    "done": "Done",
+    "editTitle": "Edit generated persona"
+  }
+}

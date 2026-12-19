@@ -1,0 +1,116 @@
+{
+  "library": {
+    "title": "Personalar",
+    "subtitle": "Ürününüzü test eden kişiler. Her personanın beş OCEAN özelliği ve birkaç demografik özelliği vardır.",
+    "myTab": "Personalarım",
+    "teamTab": "Ekip personaları",
+    "teamLabel": "Ekip",
+    "build": "Persona oluştur",
+    "generate": "Rastgele persona üret",
+    "emptyTitle": "Persona kütüphaneniz boş",
+    "emptyText": "Bir personayı kendiniz oluşturun ya da Jester'ın birbirinden belirgin biçimde farklı rastgele personalar üretmesine izin verin.",
+    "teamEmpty": "Ekip kütüphanesinde henüz persona yok. Personalarım sekmesindeki bir kartta Ekip personalarına kaydet seçeneğini kullanın.",
+    "noTeam": "Herhangi bir ekibin üyesi değilsiniz."
+  },
+  "card": {
+    "demographics": "{age} · {gender} · {country} · {occupation}",
+    "device": "Kullandığı cihaz: {device} · Teknoloji yatkınlığı: {tech}"
+  },
+  "menu": {
+    "edit": "Düzenle",
+    "duplicate": "Kopyala",
+    "saveToTeam": "Ekip personalarına kaydet",
+    "delete": "Sil"
+  },
+  "toast": {
+    "saved": "Persona kaydedildi: {name}",
+    "updated": "Persona güncellendi: {name}",
+    "duplicated": "Persona kopyalandı: {name}",
+    "savedToTeam": "Ekip personalarına kaydedildi: {name}",
+    "deleted": "Persona silindi: {name}",
+    "savedToLibrary": "Personalarım'a kaydedildi: {name}"
+  },
+  "delete": {
+    "title": "Personayı sil",
+    "used": "“{name}” şu testlerde kullanılıyor. Silerseniz bu testlerden de kaldırılır; önceki test çalıştırmaları kendi kopyalarını korur.",
+    "unused": "“{name}” silinsin mi? Bu işlem geri alınamaz.",
+    "confirm": "Personayı sil"
+  },
+  "traits": {
+    "openness": { "name": "Açıklık", "short": "O", "low": "Düşük: alışık olduğu yolları seçer", "high": "Yüksek: yeni özellikleri keşfeder" },
+    "conscientiousness": { "name": "Sorumluluk", "short": "C", "low": "Düşük: talimatlara göz gezdirip geçer", "high": "Yüksek: dikkatle okur ve ayrıntıları kontrol eder" },
+    "extraversion": { "name": "Dışadönüklük", "short": "E", "low": "Düşük: sohbet ve sosyal özelliklerden kaçınır", "high": "Yüksek: etkileşim arar" },
+    "agreeableness": { "name": "Uyumluluk", "short": "A", "low": "Düşük: eleştireldir ve çabuk vazgeçer", "high": "Yüksek: sabırlı ve hoşgörülüdür" },
+    "neuroticism": { "name": "Nevrotiklik", "short": "N", "low": "Düşük: hata görünce sakin kalır", "high": "Yüksek: çabuk sinirlenir" }
+  },
+  "gender": { "female": "Kadın", "male": "Erkek", "non_binary": "İkili olmayan", "prefer_not_to_say": "Belirtmek istemiyor" },
+  "device": { "phone": "Telefon", "tablet": "Tablet", "laptop": "Dizüstü bilgisayar", "desktop": "Masaüstü bilgisayar" },
+  "tech": {
+    "tech_native": { "name": "Teknolojiyle büyümüş", "description": "Her gün yeni uygulamalar kullanır ve kısayollar bekler." },
+    "experienced": { "name": "Deneyimli", "description": "Yaygın web siteleri ve uygulamaları rahatça kullanır." },
+    "inexperienced": { "name": "Deneyimsiz", "description": "Az uygulama kullanır ve açık yönlendirmeye ihtiyaç duyar." }
+  },
+  "form": {
+    "titleNew": "Persona oluştur",
+    "titleEdit": "Personayı düzenle",
+    "breadcrumb": "Personalar",
+    "traitsSection": "Ad ve OCEAN özellikleri",
+    "name": "Persona adı",
+    "namePlaceholder": "ör. Dikkatli Ayşe",
+    "traitsHelp": "Her özelliği kaydırıcıyla ya da sayı yazarak 0 ile 100 arasında ayarlayın.",
+    "demographicsSection": "Demografik özellikler",
+    "age": "Yaş",
+    "ageHelp": "13 ile 90 arası",
+    "gender": "Cinsiyet",
+    "country": "Ülke",
+    "selectPlaceholder": "Seçin…",
+    "occupation": "Meslek",
+    "occupationPlaceholder": "ör. Muhasebeci",
+    "usualDevice": "Kullandığı cihaz",
+    "deviceNote": "Yalnızca personayı tanımlar. Tarayıcı boyutunu testin görüntü alanı belirler.",
+    "techSection": "Teknoloji yatkınlığı",
+    "save": "Personayı kaydet",
+    "fields": {
+      "name": "Persona adı", "openness": "Açıklık", "conscientiousness": "Sorumluluk",
+      "extraversion": "Dışadönüklük", "agreeableness": "Uyumluluk", "neuroticism": "Nevrotiklik",
+      "age": "Yaş", "gender": "Cinsiyet", "country": "Ülke", "occupation": "Meslek",
+      "usualDevice": "Kullandığı cihaz", "techFamiliarity": "Teknoloji yatkınlığı"
+    },
+    "errors": {
+      "name": "Bir persona adı girin",
+      "trait": "{trait} 0 ile 100 arasında bir tam sayı olmalıdır",
+      "age": "Yaş 13 ile 90 arasında olmalıdır",
+      "gender": "Bir cinsiyet seçin",
+      "country": "Bir ülke seçin",
+      "occupation": "En fazla 80 karakterlik bir meslek girin",
+      "usualDevice": "Kullandığı cihazı seçin",
+      "techFamiliarity": "Bir teknoloji yatkınlığı düzeyi seçin"
+    }
+  },
+  "select": {
+    "title": "Persona seç",
+    "counter": "{n} / 10 seçildi",
+    "limit": "10 persona seçtiniz; bir test için sınır budur",
+    "help": "Bu testi çalıştıracak personaları işaretleyin.",
+    "add": "Teste ekle",
+    "selected": "Seçildi"
+  },
+  "generate": {
+    "title": "Rastgele persona üret",
+    "number": "Persona sayısı",
+    "generate": "Üret",
+    "again": "Yeniden üret",
+    "remainingNote": "Bu testte 10 personadan {selected} tanesi var; en fazla {remaining} persona daha ekleyebilirsiniz. Rastgele personalar birbirinden belirgin biçimde farklıdır.",
+    "libraryNote": "Rastgele personalar birbirinden belirgin biçimde farklıdır. Beğendiklerinizi Kütüphaneye kaydet ile saklayın.",
+    "keptNote": "Üretilen personalar bu testle birlikte kaydedilir ve siz yeniden üretene kadar sonraki çalıştırmalarda tekrar kullanılır.",
+    "overLimit": "Bu test için en fazla {max} persona üretebilirsiniz, çünkü test başına izin verilen 10 personadan {selected} tanesi zaten seçili.",
+    "full": "Bu testte zaten 10 persona var; bir test için sınır budur.",
+    "invalid": "1 ile {max} arasında bir tam sayı girin",
+    "regenerate": "Yeniden üret",
+    "saveToLibrary": "Kütüphaneye kaydet",
+    "inLibrary": "Personalarım'da",
+    "add": "Teste ekle",
+    "done": "Bitti",
+    "editTitle": "Üretilen personayı düzenle"
+  }
+}
