@@ -2,9 +2,2656 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Jester API",
+    "description": "First Increment: SRS-UC-05, 07, 08, 09, 10 and 27.",
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_v1_me_get",
+        "parameters": [
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Me Api V1 Me Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/demo/reset": {
+      "post": {
+        "tags": [
+          "workspaces",
+          "demo"
+        ],
+        "summary": "Reset Demo",
+        "description": "Reloads demo data D0 and D1 (SDD Section 2). Only when DEMO_MODE=true.",
+        "operationId": "reset_demo_api_v1_demo_reset_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoResetOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Reset Demo Api V1 Demo Reset Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/personas": {
+      "get": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "List Personas",
+        "description": "UC05-S01/S02: My personas = the individual workspace, Team personas = a team workspace.",
+        "operationId": "list_personas_api_v1_workspaces__workspace_id__personas_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonaOut"
+                  },
+                  "title": "Response List Personas Api V1 Workspaces  Workspace Id  Personas Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 List Personas Api V1 Workspaces  Workspace Id  Personas Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Create Persona",
+        "description": "UC09-S02 Save persona; UC09-S03 names every invalid field (422).",
+        "operationId": "create_persona_api_v1_workspaces__workspace_id__personas_post",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonaAttributesIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Create Persona Api V1 Workspaces  Workspace Id  Personas Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/personas/generate": {
+      "post": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Generate Personas",
+        "description": "UC10 for a test that is not saved yet. The ids go into TestDefinition.personaIds.",
+        "operationId": "generate_personas_api_v1_workspaces__workspace_id__personas_generate_post",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonaOut"
+                  },
+                  "title": "Response Generate Personas Api V1 Workspaces  Workspace Id  Personas Generate Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Generate Personas Api V1 Workspaces  Workspace Id  Personas Generate Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/personas/{persona_id}": {
+      "get": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Get Persona",
+        "operationId": "get_persona_api_v1_personas__persona_id__get",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Get Persona Api V1 Personas  Persona Id  Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Update Persona",
+        "description": "UC05-S04 Edit (opens UC09-S02 with the saved values).",
+        "operationId": "update_persona_api_v1_personas__persona_id__put",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonaAttributesIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Update Persona Api V1 Personas  Persona Id  Put"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Delete Persona",
+        "description": "After the confirmation; removes the persona from its tests (SRS-FR-SET-18).",
+        "operationId": "delete_persona_api_v1_personas__persona_id__delete",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Delete Persona Api V1 Personas  Persona Id  Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/personas/{persona_id}/duplicate": {
+      "post": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Duplicate Persona",
+        "operationId": "duplicate_persona_api_v1_personas__persona_id__duplicate_post",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Duplicate Persona Api V1 Personas  Persona Id  Duplicate Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/personas/{persona_id}/share-to-team": {
+      "post": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Save To Team Library",
+        "description": "UC05-S04 Save to team personas (SRS-FR-PLT-23).",
+        "operationId": "save_to_team_library_api_v1_personas__persona_id__share_to_team_post",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareToTeamIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Save To Team Library Api V1 Personas  Persona Id  Share To Team Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/personas/{persona_id}/save-to-library": {
+      "post": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Save To Library",
+        "description": "UC10-S02 Save to library on a generated persona.",
+        "operationId": "save_to_library_api_v1_personas__persona_id__save_to_library_post",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveToLibraryIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Save To Library Api V1 Personas  Persona Id  Save To Library Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/personas/{persona_id}/using-tests": {
+      "get": {
+        "tags": [
+          "personas"
+        ],
+        "summary": "Get Using Tests",
+        "description": "The tests listed in the delete confirmation (UC05-S05).",
+        "operationId": "get_using_tests_api_v1_personas__persona_id__using_tests_get",
+        "parameters": [
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsingTestOut"
+                  },
+                  "title": "Response Get Using Tests Api V1 Personas  Persona Id  Using Tests Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Get Using Tests Api V1 Personas  Persona Id  Using Tests Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/tests": {
+      "get": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "List Tests",
+        "description": "UC07-S01 (no tests yet), UC07-S05 and UC27-S01 (the saved tests).",
+        "operationId": "list_tests_api_v1_workspaces__workspace_id__tests_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TestSummaryOut"
+                  },
+                  "title": "Response List Tests Api V1 Workspaces  Workspace Id  Tests Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 List Tests Api V1 Workspaces  Workspace Id  Tests Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Create Test",
+        "description": "UC07-S02 Save test; UC07-S03 names the invalid fields (422).",
+        "operationId": "create_test_api_v1_workspaces__workspace_id__tests_post",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestDefinitionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Create Test Api V1 Workspaces  Workspace Id  Tests Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}": {
+      "get": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Get Test",
+        "operationId": "get_test_api_v1_tests__test_id__get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Get Test Api V1 Tests  Test Id  Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Update Test",
+        "description": "UC27-S02 Save changes: the same checks as Create Test (SRS-FR-SET-03).",
+        "operationId": "update_test_api_v1_tests__test_id__put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestDefinitionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Update Test Api V1 Tests  Test Id  Put"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Delete Test",
+        "description": "UC27-S06 Delete test, after the confirmation (SRS-FR-SET-04).",
+        "operationId": "delete_test_api_v1_tests__test_id__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Delete Test Api V1 Tests  Test Id  Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/duplicate": {
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Duplicate Test",
+        "description": "UC27-S05: a copy without the login credentials.",
+        "operationId": "duplicate_test_api_v1_tests__test_id__duplicate_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Duplicate Test Api V1 Tests  Test Id  Duplicate Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/personas": {
+      "put": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Set Personas",
+        "operationId": "set_personas_api_v1_tests__test_id__personas_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonaIdsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Set Personas Api V1 Tests  Test Id  Personas Put"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/personas/generate": {
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Generate Personas",
+        "operationId": "generate_personas_api_v1_tests__test_id__personas_generate_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateForTestIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonaOut"
+                  },
+                  "title": "Response Generate Personas Api V1 Tests  Test Id  Personas Generate Post"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Generate Personas Api V1 Tests  Test Id  Personas Generate Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/personas/{persona_id}": {
+      "delete": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Remove Persona",
+        "operationId": "remove_persona_api_v1_tests__test_id__personas__persona_id__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "persona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Persona Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Remove Persona Api V1 Tests  Test Id  Personas  Persona Id  Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/credentials": {
+      "put": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Set Credentials",
+        "description": "Stored encrypted; the response has only the masked password (SRS-NFR-SEC-01).",
+        "operationId": "set_credentials_api_v1_tests__test_id__credentials_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Set Credentials Api V1 Tests  Test Id  Credentials Put"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Remove Credentials",
+        "operationId": "remove_credentials_api_v1_tests__test_id__credentials_delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Remove Credentials Api V1 Tests  Test Id  Credentials Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/allowed-domains": {
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Add Allowed Domain",
+        "operationId": "add_allowed_domain_api_v1_tests__test_id__allowed_domains_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowedDomainsOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Add Allowed Domain Api V1 Tests  Test Id  Allowed Domains Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/allowed-domains/{host}": {
+      "delete": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Remove Allowed Domain",
+        "operationId": "remove_allowed_domain_api_v1_tests__test_id__allowed_domains__host__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Host"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowedDomainsOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Remove Allowed Domain Api V1 Tests  Test Id  Allowed Domains  Host  Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/settings": {
+      "put": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Change Settings",
+        "operationId": "change_settings_api_v1_tests__test_id__settings_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Change Settings Api V1 Tests  Test Id  Settings Put"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/fixture-files": {
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Upload Fixture File",
+        "description": "UC27-S02/S04: up to 5 files of at most 10 MB, no executables (SET-42, SET-43).",
+        "operationId": "upload_fixture_file_api_v1_tests__test_id__fixture_files_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureFileOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Upload Fixture File Api V1 Tests  Test Id  Fixture Files Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/fixture-files/{file_name}": {
+      "delete": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Remove Fixture File",
+        "operationId": "remove_fixture_file_api_v1_tests__test_id__fixture_files__file_name__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "file_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Name"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Remove Fixture File Api V1 Tests  Test Id  Fixture Files  File Name  Delete"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tests/{test_id}/start": {
+      "post": {
+        "tags": [
+          "tests"
+        ],
+        "summary": "Start Test",
+        "description": "Only the target URL check: no test execution is created and no personas run.",
+        "operationId": "start_test_api_v1_tests__test_id__start_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Test Id"
+            }
+          },
+          {
+            "name": "x-demo-account",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours (SRS-NFR-SEC-03)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid fields or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RefusedError"
+                    }
+                  ],
+                  "title": "Response 422 Start Test Api V1 Tests  Test Id  Start Post"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error with a reference number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -28,6 +2675,1119 @@
             }
           }
         }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AllowedDomainsOut": {
+        "properties": {
+          "targetDomain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetdomain"
+          },
+          "allowedDomains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alloweddomains"
+          }
+        },
+        "type": "object",
+        "required": [
+          "targetDomain",
+          "allowedDomains"
+        ],
+        "title": "AllowedDomainsOut"
+      },
+      "Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post"
+      },
+      "CredentialsIn": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "title": "CredentialsIn"
+      },
+      "CredentialsOut": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "maskedPassword": {
+            "type": "string",
+            "title": "Maskedpassword"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "maskedPassword"
+        ],
+        "title": "CredentialsOut"
+      },
+      "DemoResetOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "DemoResetOut"
+      },
+      "FixtureFileOut": {
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fileName",
+          "sizeBytes"
+        ],
+        "title": "FixtureFileOut"
+      },
+      "GenerateForTestIn": {
+        "properties": {
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "title": "GenerateForTestIn"
+      },
+      "GenerateIn": {
+        "properties": {
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "existingPersonaIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Existingpersonaids",
+            "description": "Personas already chosen for the unsaved test"
+          }
+        },
+        "type": "object",
+        "title": "GenerateIn"
+      },
+      "HostIn": {
+        "properties": {
+          "host": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host"
+          }
+        },
+        "type": "object",
+        "title": "HostIn"
+      },
+      "InternalError": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "internal",
+            "title": "Error",
+            "default": "internal"
+          },
+          "referenceId": {
+            "type": "string",
+            "title": "Referenceid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "referenceId"
+        ],
+        "title": "InternalError"
+      },
+      "MeOut": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceOut"
+            },
+            "type": "array",
+            "title": "Workspaces"
+          },
+          "demoMode": {
+            "type": "boolean",
+            "title": "Demomode"
+          },
+          "account": {
+            "type": "string",
+            "enum": [
+              "demo",
+              "empty"
+            ],
+            "title": "Account"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user",
+          "workspaces",
+          "demoMode",
+          "account"
+        ],
+        "title": "MeOut"
+      },
+      "NotFoundError": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "not_found",
+            "title": "Error",
+            "default": "not_found"
+          }
+        },
+        "type": "object",
+        "title": "NotFoundError"
+      },
+      "PersonaAttributesIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "openness": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Openness"
+          },
+          "conscientiousness": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conscientiousness"
+          },
+          "extraversion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extraversion"
+          },
+          "agreeableness": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreeableness"
+          },
+          "neuroticism": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neuroticism"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender",
+            "description": "female, male, non_binary, prefer_not_to_say"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country",
+            "description": "ISO 3166-1 alpha-2 code, e.g. TR"
+          },
+          "occupation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occupation"
+          },
+          "usualDevice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usualdevice",
+            "description": "phone, tablet, laptop, desktop"
+          },
+          "techFamiliarity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Techfamiliarity",
+            "description": "tech_native, experienced, inexperienced"
+          }
+        },
+        "type": "object",
+        "title": "PersonaAttributesIn"
+      },
+      "PersonaIdsIn": {
+        "properties": {
+          "personaIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Personaids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "personaIds"
+        ],
+        "title": "PersonaIdsIn"
+      },
+      "PersonaOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "openness": {
+            "type": "integer",
+            "title": "Openness"
+          },
+          "conscientiousness": {
+            "type": "integer",
+            "title": "Conscientiousness"
+          },
+          "extraversion": {
+            "type": "integer",
+            "title": "Extraversion"
+          },
+          "agreeableness": {
+            "type": "integer",
+            "title": "Agreeableness"
+          },
+          "neuroticism": {
+            "type": "integer",
+            "title": "Neuroticism"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "female",
+              "male",
+              "non_binary",
+              "prefer_not_to_say"
+            ],
+            "title": "Gender"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "occupation": {
+            "type": "string",
+            "title": "Occupation"
+          },
+          "usualDevice": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "tablet",
+              "laptop",
+              "desktop"
+            ],
+            "title": "Usualdevice"
+          },
+          "techFamiliarity": {
+            "type": "string",
+            "enum": [
+              "tech_native",
+              "experienced",
+              "inexperienced"
+            ],
+            "title": "Techfamiliarity"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "built",
+              "generated"
+            ],
+            "title": "Source"
+          },
+          "libraryId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Libraryid"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspaceid"
+          },
+          "isTeam": {
+            "type": "boolean",
+            "title": "Isteam"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "openness",
+          "conscientiousness",
+          "extraversion",
+          "agreeableness",
+          "neuroticism",
+          "age",
+          "gender",
+          "country",
+          "occupation",
+          "usualDevice",
+          "techFamiliarity",
+          "source",
+          "libraryId",
+          "workspaceId",
+          "isTeam",
+          "createdAt"
+        ],
+        "title": "PersonaOut"
+      },
+      "RefusedError": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "refused",
+            "title": "Error",
+            "default": "refused"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "maxAllowed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxallowed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "RefusedError"
+      },
+      "SaveToLibraryIn": {
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Workspaceid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "workspaceId"
+        ],
+        "title": "SaveToLibraryIn"
+      },
+      "SettingsIn": {
+        "properties": {
+          "formSubmission": {
+            "type": "boolean",
+            "title": "Formsubmission"
+          },
+          "extraCoverage": {
+            "type": "boolean",
+            "title": "Extracoverage"
+          },
+          "videoRecording": {
+            "type": "boolean",
+            "title": "Videorecording"
+          }
+        },
+        "type": "object",
+        "required": [
+          "formSubmission",
+          "extraCoverage",
+          "videoRecording"
+        ],
+        "title": "SettingsIn"
+      },
+      "SettingsOut": {
+        "properties": {
+          "formSubmission": {
+            "type": "boolean",
+            "title": "Formsubmission"
+          },
+          "extraCoverage": {
+            "type": "boolean",
+            "title": "Extracoverage"
+          },
+          "videoRecording": {
+            "type": "boolean",
+            "title": "Videorecording"
+          },
+          "notes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "extra_coverage_quota",
+                "video_quota"
+              ]
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "formSubmission",
+          "extraCoverage",
+          "videoRecording",
+          "notes"
+        ],
+        "title": "SettingsOut"
+      },
+      "ShareToTeamIn": {
+        "properties": {
+          "teamWorkspaceId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Teamworkspaceid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teamWorkspaceId"
+        ],
+        "title": "ShareToTeamIn"
+      },
+      "StartOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "warning",
+              "refused"
+            ],
+            "title": "Status"
+          },
+          "httpStatus": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Httpstatus"
+          },
+          "reasonCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoncode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "httpStatus",
+          "reasonCode"
+        ],
+        "title": "StartOut"
+      },
+      "TestDefinitionIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "targetUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targeturl"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "successCondition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Successcondition"
+          },
+          "viewport": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Viewport",
+            "description": "mobile, tablet, desktop",
+            "default": "desktop"
+          },
+          "projectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectid"
+          },
+          "checkpoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checkpoints"
+          },
+          "personaIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Personaids"
+          }
+        },
+        "type": "object",
+        "title": "TestDefinitionIn"
+      },
+      "TestOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "targetUrl": {
+            "type": "string",
+            "title": "Targeturl"
+          },
+          "targetDomain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetdomain"
+          },
+          "goal": {
+            "type": "string",
+            "title": "Goal"
+          },
+          "successCondition": {
+            "type": "string",
+            "title": "Successcondition"
+          },
+          "viewport": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "tablet",
+              "desktop"
+            ],
+            "title": "Viewport"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Projectid"
+          },
+          "projectName": {
+            "type": "string",
+            "title": "Projectname"
+          },
+          "workspaceId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Workspaceid"
+          },
+          "isLocal": {
+            "type": "boolean",
+            "title": "Islocal"
+          },
+          "checkpoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checkpoints"
+          },
+          "personas": {
+            "items": {
+              "$ref": "#/components/schemas/PersonaOut"
+            },
+            "type": "array",
+            "title": "Personas"
+          },
+          "allowedDomains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alloweddomains"
+          },
+          "credentials": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CredentialsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "formSubmission": {
+            "type": "boolean",
+            "title": "Formsubmission"
+          },
+          "extraCoverage": {
+            "type": "boolean",
+            "title": "Extracoverage"
+          },
+          "videoRecording": {
+            "type": "boolean",
+            "title": "Videorecording"
+          },
+          "fixtureFiles": {
+            "items": {
+              "$ref": "#/components/schemas/FixtureFileOut"
+            },
+            "type": "array",
+            "title": "Fixturefiles"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "targetUrl",
+          "targetDomain",
+          "goal",
+          "successCondition",
+          "viewport",
+          "projectId",
+          "projectName",
+          "workspaceId",
+          "isLocal",
+          "checkpoints",
+          "personas",
+          "allowedDomains",
+          "credentials",
+          "formSubmission",
+          "extraCoverage",
+          "videoRecording",
+          "fixtureFiles",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "TestOut"
+      },
+      "TestSummaryOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "targetUrl": {
+            "type": "string",
+            "title": "Targeturl"
+          },
+          "projectName": {
+            "type": "string",
+            "title": "Projectname"
+          },
+          "viewport": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "tablet",
+              "desktop"
+            ],
+            "title": "Viewport"
+          },
+          "personaCount": {
+            "type": "integer",
+            "title": "Personacount"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "targetUrl",
+          "projectName",
+          "viewport",
+          "personaCount",
+          "updatedAt"
+        ],
+        "title": "TestSummaryOut"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email"
+        ],
+        "title": "UserOut"
+      },
+      "UsingTestOut": {
+        "properties": {
+          "testId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Testid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "testId",
+          "name"
+        ],
+        "title": "UsingTestOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "validation",
+            "title": "Error",
+            "default": "validation"
+          },
+          "invalidFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalidfields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invalidFields"
+        ],
+        "title": "ValidationError"
+      },
+      "WorkspaceOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "team"
+            ],
+            "title": "Type"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "defaultProjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Defaultprojectid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name",
+          "defaultProjectId"
+        ],
+        "title": "WorkspaceOut"
       }
     }
   }
