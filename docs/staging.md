@@ -9,7 +9,7 @@ the test server with Docker Compose; PostgreSQL is RDS and files go to S3 throug
 | RDS | PostgreSQL 18 (newest offered), db.t4g.micro, 20 GB, private, only from the EC2 security group |
 | S3 | `jester-recordings-staging`, public access blocked, SSE, EC2 role limited to this bucket |
 | HTTPS | Caddy + Let's Encrypt on sslip.io names: `jester.<ip>.sslip.io`, `ts.<ip>.sslip.io` |
-| Cost | Free plan account (credits); budget alert USD 10/month |
+| Cost | Free plan (USD 100 credits, never charged). About USD 35/month gross; budget alerts at 50%, 80% and forecast 100% of USD 35 (before credits) |
 
 ## 1. Account (once)
 The account uses AWS's new sign-up (settings.aws.com, "project" structure). Selin owns it:
@@ -24,11 +24,23 @@ region `eu-north-1`.
 
 ## 2. Create the resources (once)
 ```bash
-AWS_PROFILE=jester SSH_CIDRS="<ip1>/32,<ip2>/32" BUDGET_EMAIL=<team mail> bash deploy/aws-provision.sh
+AWS_PROFILE=jester SSH_CIDRS="<ip1>/32,<ip2>/32" BUDGET_EMAILS="<mail1>,<mail2>" bash deploy/aws-provision.sh
 ```
 It prints the Elastic IP, the RDS endpoint and the values for `.env`. The SSH key and the DB
 password stay in `~/.jester-staging/` on the machine that ran it; share them with the team
 privately, never in the repo or chat.
+
+## 2b. Credit guard (once)
+```bash
+AWS_PROFILE=jester BUDGET_EMAILS="<mail1>,<mail2>" bash deploy/aws-budget-guard.sh
+```
+A cumulative budget from 1 Dec (gross usage before credits). When it passes USD 90, AWS Budgets
+stops the EC2 and RDS instances by itself (SSM stop documents, automatic approval) and e-mails
+both addresses. Nothing is deleted. AWS restarts a stopped RDS after 7 days, so check it then.
+The account only allows eu-north-1, so nothing can be started in another region by mistake.
+
+On Windows Git Bash run the scripts with `MSYS_NO_PATHCONV=1`, otherwise `/aws/service/...`
+parameter names are rewritten into Windows paths.
 
 ## 3. Server `.env` (once)
 ```bash

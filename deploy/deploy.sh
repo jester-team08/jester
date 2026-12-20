@@ -25,6 +25,6 @@ git archive --format=tar "$REF" | "${SSH[@]}" "set -e
     docker compose -f deploy/docker-compose.staging.yml --env-file .env exec -T api uv run --no-dev alembic upgrade head
   fi
   docker image prune -f >/dev/null
-  docker compose -f deploy/docker-compose.staging.yml ps"
+  docker compose -f deploy/docker-compose.staging.yml --env-file .env ps --format '{{.Name}} {{.Status}}'"
 
 echo "Done: $COMMIT is on staging"
