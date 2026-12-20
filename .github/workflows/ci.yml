@@ -15,14 +15,34 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: jester
+          POSTGRES_PASSWORD: jester
+          POSTGRES_DB: jester_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jester" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://jester:jester@localhost:5432/jester_test
+      TEST_SERVER_URL: http://localhost:4000
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start the test web server TS (SDD-IT-SET-08)
+        working-directory: test-server
+        run: node server.ts &
       - run: uv python install 3.14
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest
+      - name: Unit and integration tests, coverage of domain and services (target 80%)
+        run: uv run pytest --cov --cov-report=term
 
   frontend:
     runs-on: ubuntu-latest

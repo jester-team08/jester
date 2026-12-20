@@ -7,13 +7,22 @@ dependencies = [
     "fastapi>=0.120",
     "uvicorn[standard]>=0.38",
     "pydantic-settings>=2.11",
+    "sqlalchemy>=2.0.40",
+    "alembic>=1.16",
+    "psycopg[binary]>=3.2",
+    "boto3>=1.40",
+    "cryptography>=45",
+    "httpx>=0.28",
+    "pycountry>=24.6",
+    "python-multipart>=0.0.20",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.4",
-    "httpx>=0.28",
+    "pytest-cov>=6.2",
     "ruff>=0.14",
+    "moto[s3]>=5.1",
 ]
 
 [tool.ruff]
@@ -25,3 +34,13 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "--import-mode=importlib"
+markers = [
+    "integration: needs PostgreSQL (DATABASE_URL / TEST_DATABASE_URL)",
+    "slow: waits for the 30-second target URL timeout",
+]
+
+[tool.coverage.run]
+source = ["app/domain", "app/services"]
+branch = true
