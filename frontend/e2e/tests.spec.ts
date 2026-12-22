@@ -42,6 +42,25 @@ test("SDD-AT-SET-16 a complete test is created and saved", async ({ page }) => {
   await expect(r.locator("td").nth(4)).toHaveText("3");
 });
 
+test("New test opens empty again after a test is saved", async ({ page }) => {
+  await page.goto("/tests");
+  await page.getByRole("link", { name: "New test" }).first().click();
+  await fillTest(page, { name: "Password reset", url: `${TS}/ok`, goal: "Reset the password of the account" });
+  await page.getByRole("button", { name: "Add checkpoint" }).click();
+  await page.getByTestId("checkpoint").last().getByRole("textbox").fill("The reset email notice is shown");
+  await selectPersonas(page, ["Careful Ayşe"]);
+  await page.getByRole("button", { name: "Save test" }).click();
+  await expect(page.getByTestId("toast-success")).toHaveText(/Test saved: Password reset/);
+
+  await page.getByRole("link", { name: "New test" }).first().click();
+  await expect(page.getByLabel("Test name")).toHaveValue("");
+  await expect(page.getByLabel("Target URL")).toHaveValue("");
+  await expect(page.getByLabel("Goal")).toHaveValue("");
+  await expect(page.getByLabel("Success condition")).toHaveValue("");
+  await expect(page.getByTestId("checkpoint")).toHaveCount(0);
+  await expect(page.getByRole("radio", { name: "Desktop" })).toHaveAttribute("aria-checked", "true");
+});
+
 test("SDD-AT-SET-17 a test with invalid fields is not saved and the fields are named", async ({ page }) => {
   await page.goto("/tests/new");
   await fillTest(page, { name: "Invalid", url: "myapp.com", goal: "Sign up" });
