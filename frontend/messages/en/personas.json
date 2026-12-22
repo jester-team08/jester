@@ -109,6 +109,7 @@
     "regenerate": "Regenerate",
     "saveToLibrary": "Save to library",
     "inLibrary": "In My personas",
+    "alreadyInLibrary": "This persona is already in a persona library, so it was not saved again.",
     "add": "Add to test",
     "done": "Done",
     "editTitle": "Edit generated persona"
