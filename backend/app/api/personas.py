@@ -58,6 +58,7 @@ def generate_personas(workspace_id: UUID, body: GenerateIn, ctx: Ctx) -> list[Pe
     personas = ctx.persona_service.generate_personas(
         count if isinstance(count, int) else -1, 10 - len(existing), existing
     )
+    ctx.remember_generated(personas)
     return [persona_out(p) for p in personas]
 
 

@@ -6,6 +6,7 @@ answers 404, exactly like one that does not exist.
 """
 
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from typing import Annotated
 from uuid import UUID
@@ -31,7 +32,7 @@ from app.services.workspace_service import WorkspaceService
 
 @lru_cache
 def get_cipher() -> FernetCredentialCipher:
-    return FernetCredentialCipher(settings.credential_key)
+    return FernetCredentialCipher(settings.credential_key, settings.app_env)
 
 
 @lru_cache
@@ -54,6 +55,13 @@ def get_url_checker() -> HttpTargetUrlChecker:
 
 def get_session() -> Iterator[Session]:
     yield from session_scope()
+
+
+# Who generated a persona that is not saved with a test or in a library yet (UC-10): persona id ->
+# (user id, time). The tables have no owner for it, so without this any account that knows the id
+# could open it. Kept in memory: after a restart an open Generate dialog must generate again.
+UNSAVED_PERSONA_LIFETIME = timedelta(days=1)  # as delete_unused_generated() in personas.py
+_generated_by: dict[UUID, tuple[UUID, datetime]] = {}
 
 
 class Context:
@@ -107,10 +115,21 @@ class Context:
             persona.library = library
             return True
         # a generated persona kept only with its tests: accessible through those tests
+        rows = self.persona_repo.test_names_using(persona.id)
+        if not rows:  # in no test: only for the account that generated it (SRS-NFR-SEC-03)
+            owner = _generated_by.get(persona.id)
+            return owner is not None and owner[0] == self.user.id
         workspace_ids = {w.id for w in self.user.get_workspaces()}
-        return all(
-            ws in workspace_ids for _, _, ws in self.persona_repo.test_names_using(persona.id)
-        )
+        return all(ws in workspace_ids for _, _, ws in rows)
+
+    def remember_generated(self, personas: list[Persona]) -> None:
+        """The user may edit these personas and save them with a test or in a library."""
+        now = datetime.now(UTC)
+        for id, (_, created) in list(_generated_by.items()):
+            if created < now - UNSAVED_PERSONA_LIFETIME:
+                _generated_by.pop(id, None)
+        for p in personas:
+            _generated_by[p.id] = (self.user.id, now)
 
     def test(self, test_id: UUID) -> Test:
         test = self.test_repo.find_by_id(test_id)

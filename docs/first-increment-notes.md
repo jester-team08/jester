@@ -36,7 +36,5 @@ the places where the code differs from the plan of 15 December. Each one can be 
   files entered before the first save are saved right after the test is created.
 
 ## To check with the team
-- The scores of the summer profiles (Methodical Meltem, Impulsive Ahmet, Calm Ahmet) in
-  `backend/app/seed/demo.py` are placeholders; replace them with the summer values x 100.
 - Playwright runs here only in Chromium; Firefox and WebKit need
   `pnpm exec playwright install --with-deps` on a machine that can download the browsers.

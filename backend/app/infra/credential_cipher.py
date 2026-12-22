@@ -12,11 +12,16 @@ log = logging.getLogger(__name__)
 
 
 class FernetCredentialCipher:
-    def __init__(self, key: str | None) -> None:
+    def __init__(self, key: str | None, app_env: str = "local") -> None:
         if not key:
+            if app_env == "staging":
+                raise RuntimeError(
+                    "CREDENTIAL_KEY is not set. Staging needs a fixed key: with a temporary one "
+                    "the saved passwords cannot be read after a restart (docs/staging.md)."
+                )
             log.warning(
                 "CREDENTIAL_KEY is not set: using a temporary key. Saved passwords cannot be "
-                "read after a restart. Set CREDENTIAL_KEY on staging."
+                "read after a restart."
             )
             key = Fernet.generate_key().decode()
         self._fernet = Fernet(key.encode() if isinstance(key, str) else key)

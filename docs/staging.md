@@ -51,6 +51,12 @@ ssh -i ~/.jester-staging/jester-staging.pem ubuntu@<ip>   # then edit ~/jester/.
 S3 endpoint and keys stay empty: the instance role is used. `S3_REGION=eu-north-1` (the bucket's
 region). `FAULT_ENDPOINT` stays empty; set it to one endpoint name only for the SDD-ST-ERR-01 test.
 
+With `APP_ENV=staging` the api does not start without `CREDENTIAL_KEY`: a temporary key would make
+the saved test passwords unreadable after a restart.
+
+With `DEMO_MODE=true` there is no login: anyone can pick a demo account through the
+`X-Demo-Account` header, so no real data may be entered on staging.
+
 ## 4. Deploy (at least daily from 18 Dec)
 ```bash
 STAGING_HOST=<ip> STAGING_KEY=~/.jester-staging/jester-staging.pem make deploy          # origin/develop

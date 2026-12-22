@@ -99,3 +99,56 @@ def test_foreign_persona_id_in_a_test_definition(api, stranger) -> None:
         ),
     )
     assert r.status_code == 422 and r.json()["invalidFields"] == ["personas"]
+
+
+OTHER_ACCOUNT = {"X-Demo-Account": "empty"}
+
+
+def _generate(api) -> dict:
+    r = api.post(f"/workspaces/{api.my_ws}/personas/generate", json={"count": 1})
+    assert r.status_code == 201
+    return r.json()[0]
+
+
+def test_unsaved_generated_persona_only_for_its_account(api) -> None:
+    """A generated persona is in no test yet: another account that knows the id gets 404."""
+    persona = _generate(api)
+    p = persona["id"]
+    other_ws = api.get("/me", headers=OTHER_ACCOUNT).json()["workspaces"][0]["id"]
+    calls = [
+        api.get(f"/personas/{p}", headers=OTHER_ACCOUNT),
+        api.put(f"/personas/{p}", json={"name": "Hacked"}, headers=OTHER_ACCOUNT),
+        api.delete(f"/personas/{p}", headers=OTHER_ACCOUNT),
+        api.get(f"/personas/{p}/using-tests", headers=OTHER_ACCOUNT),
+        api.post(
+            f"/personas/{p}/save-to-library", json={"workspaceId": other_ws}, headers=OTHER_ACCOUNT
+        ),
+    ]
+    assert [c.status_code for c in calls] == [404] * len(calls)
+    r = api.post(
+        f"/workspaces/{other_ws}/personas/generate",
+        json={"count": 1, "existingPersonaIds": [p]},
+        headers=OTHER_ACCOUNT,
+    )
+    assert r.status_code == 422 and r.json()["invalidFields"] == ["personas"]
+
+    # the account that generated it can still edit it, save it and use it in a new test
+    body = {k: v for k, v in persona.items() if k not in ("id", "libraryId", "source")}
+    r = api.put(f"/personas/{p}", json=body | {"name": "Renamed"})
+    assert r.status_code == 200 and r.json()["name"] == "Renamed"
+    assert [x["id"] for x in api.create_test(personaIds=[p])["personas"]] == [p]
+    saved = _generate(api)["id"]
+    r = api.post(f"/personas/{saved}/save-to-library", json={"workspaceId": api.my_ws})
+    assert r.status_code == 200 and r.json()["libraryId"] is not None
+
+
+def test_generated_persona_that_no_test_uses_any_more(api) -> None:
+    keep = api.personas()["Quiet Leo"]["id"]
+    test = api.create_test(personaIds=[keep])["id"]
+    r = api.post(f"/tests/{test}/personas/generate", json={"count": 1})
+    p = next(x["id"] for x in r.json() if x["id"] != keep)
+    assert api.get(f"/personas/{p}").status_code == 200
+    assert api.get(f"/personas/{p}", headers=OTHER_ACCOUNT).status_code == 404
+
+    assert api.delete(f"/tests/{test}/personas/{p}").status_code == 200
+    assert api.get(f"/personas/{p}", headers=OTHER_ACCOUNT).status_code == 404
