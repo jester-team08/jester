@@ -10,6 +10,7 @@ import { api, unwrap, type PersonaAttributes } from "@/lib/api/client";
 import { usePersona, useRefresh } from "@/lib/api/hooks";
 import { useAppState } from "@/lib/app-state";
 import { useErrorText } from "@/lib/errors";
+import { useFreshFormKey } from "@/lib/fresh-form";
 import { useI18n } from "@/lib/i18n";
 
 import { EMPTY_PERSONA, PersonaForm, valuesFromPersona } from "./PersonaForm";
@@ -26,6 +27,7 @@ export function NewPersonaPage() {
   const requested = params.get("ws");
   const workspaceId = me?.workspaces.some((w) => w.id === requested) ? requested! : myWorkspace?.id;
   const backHref = requested && requested !== myWorkspace?.id ? "/personas?tab=team" : "/personas";
+  const formKey = useFreshFormKey();
 
   async function save(attributes: PersonaAttributes) {
     if (!workspaceId) return;
@@ -62,7 +64,7 @@ export function NewPersonaPage() {
         }
       />
       <div className="p-8">
-        <PersonaForm formId={FORM_ID} initial={EMPTY_PERSONA} onSubmit={save} />
+        <PersonaForm key={formKey} formId={FORM_ID} initial={EMPTY_PERSONA} onSubmit={save} />
       </div>
     </>
   );

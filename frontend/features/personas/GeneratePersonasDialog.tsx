@@ -120,7 +120,8 @@ export function GeneratePersonasDialog({
       setInLibrary((s) => new Set(s).add(saved.id));
       await refresh();
     } catch (error) {
-      setFailure(errorText(error));
+      if (error instanceof ApiError && error.code === "already_in_library") setFailure(t("personas.generate.alreadyInLibrary"));
+      else setFailure(errorText(error));
     }
   }
 

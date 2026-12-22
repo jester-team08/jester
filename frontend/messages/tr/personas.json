@@ -109,6 +109,7 @@
     "regenerate": "Yeniden üret",
     "saveToLibrary": "Kütüphaneye kaydet",
     "inLibrary": "Personalarım'da",
+    "alreadyInLibrary": "Bu persona zaten bir persona kütüphanesinde olduğu için tekrar kaydedilmedi.",
     "add": "Teste ekle",
     "done": "Bitti",
     "editTitle": "Üretilen personayı düzenle"

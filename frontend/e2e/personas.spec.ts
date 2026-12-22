@@ -123,6 +123,40 @@ test("SDD-AT-SET-07 a custom persona can be built and saved", async ({ page }) =
   await expect(deniz).toContainText("Usual device: Phone · Tech familiarity: Inexperienced");
 });
 
+// Next.js keeps a page hidden instead of closing it (cacheComponents), so a form could keep
+// what was typed the last time; found in the click-through of 20 December.
+test("Build persona opens empty again after a persona is saved", async ({ page }) => {
+  await page.goto("/personas");
+  await page.getByRole("link", { name: "Build persona" }).click();
+  await page.getByLabel("Persona name").fill("Busy Deniz");
+  await page.getByRole("spinbutton", { name: "Openness" }).fill("30");
+  await page.getByLabel("Age", { exact: true }).fill("34");
+  await page.getByLabel("Gender").selectOption("female");
+  await page.getByLabel("Country").selectOption("TR");
+  await page.getByLabel("Occupation").fill("Nurse");
+  await page.getByLabel("Usual device").selectOption("phone");
+  await page.getByText("Inexperienced", { exact: true }).click();
+  await page.getByRole("button", { name: "Save persona" }).click();
+  await expect(card(page, "Busy Deniz")).toBeVisible();
+
+  await page.getByRole("link", { name: "Build persona" }).click();
+  await expect(page.getByLabel("Persona name")).toHaveValue("");
+  await expect(page.getByRole("spinbutton", { name: "Openness" })).toHaveValue("50");
+  await expect(page.getByLabel("Age", { exact: true })).toHaveValue("30");
+  await expect(page.getByLabel("Occupation")).toHaveValue("");
+});
+
+test("Edit persona shows the saved values again after Cancel", async ({ page }) => {
+  await page.goto("/personas");
+  await menu(page, "Careful Ayşe", "Edit");
+  await page.getByLabel("Persona name").fill("Not saved");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(card(page, "Careful Ayşe")).toBeVisible();
+
+  await menu(page, "Careful Ayşe", "Edit");
+  await expect(page.getByLabel("Persona name")).toHaveValue("Careful Ayşe");
+});
+
 test("SDD-AT-SET-08 a persona with invalid fields is not saved and the fields are named", async ({ page }) => {
   await page.goto("/personas/new");
   await page.getByRole("spinbutton", { name: "Openness" }).fill("120");
