@@ -21,9 +21,8 @@ git archive --format=tar "$REF" | "${SSH[@]}" "set -e
   tar -x
   echo $COMMIT > REVISION
   docker compose -f deploy/docker-compose.staging.yml --env-file .env up -d --build --remove-orphans
-  if [ -f backend/alembic.ini ]; then
-    docker compose -f deploy/docker-compose.staging.yml --env-file .env exec -T api uv run --no-dev alembic upgrade head
-  fi
+  # Migrations run once, in the api container's start command (backend/Dockerfile CMD).
+  # Running them here as well raced with that start and crashed the api once per deploy.
   docker image prune -f >/dev/null
   docker compose -f deploy/docker-compose.staging.yml --env-file .env ps --format '{{.Name}} {{.Status}}'"
 
