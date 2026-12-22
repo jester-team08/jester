@@ -1,4 +1,4 @@
-"""Test and the classes it owns: Checkpoint, LoginCredentials, FixtureFile (SDD Figure 18)."""
+"""Test and the classes it owns: Checkpoint, TestCredentials, FixtureFile (SDD Figure 18)."""
 
 from __future__ import annotations
 
@@ -64,7 +64,9 @@ class Checkpoint:
         return isinstance(d, str) and bool(d.strip()) and len(d) <= self.MAX_LENGTH
 
 
-class LoginCredentials:
+class TestCredentials:
+    __test__ = False  # not a pytest test class
+
     MASK = "•" * 10  # fixed length, so the mask does not reveal the password length
 
     def __init__(self, id: UUID | None = None) -> None:
@@ -152,7 +154,7 @@ class Test:
         self.project = project
         self.personas: list[Persona] = []
         self.checkpoints: list[Checkpoint] = []
-        self.credentials: LoginCredentials | None = None
+        self.credentials: TestCredentials | None = None
         self.fixture_files: list[FixtureFile] = []
         self.has_running_execution = False  # no executions in the First Increment
         # SRS-FR-SET-39: on by default for local tests, off for other tests
@@ -304,7 +306,7 @@ class Test:
     # --- login credentials (SRS-FR-SET-31, SET-32, SET-34, NFR-SEC-01) -----------------
 
     def set_credentials(self, username: str, password: str, cipher: CredentialCipher) -> None:
-        creds = LoginCredentials()
+        creds = TestCredentials()
         creds.update(username, password, cipher)
         self.credentials = creds  # replaces earlier credentials
 

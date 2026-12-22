@@ -24,7 +24,7 @@ from app.domain.enums import (
     WorkspaceType,
 )
 from app.domain.persona import Persona, PersonaLibrary
-from app.domain.test import Checkpoint, FixtureFile, LoginCredentials, Test
+from app.domain.test import Checkpoint, FixtureFile, Test, TestCredentials
 from app.domain.workspace import (
     DEFAULT_PROJECT_NAME,
     Membership,
@@ -317,7 +317,7 @@ class SqlTestRepository:
         for r in self.session.execute(
             select(t.test_credentials).where(t.test_credentials.c.test_id.in_(ids))
         ):
-            c = LoginCredentials()
+            c = TestCredentials()
             c.username, c.encrypted_password = (
                 r.username,
                 bytes(r.encrypted_password).decode("ascii"),
