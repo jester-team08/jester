@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Response, UploadFile
 
-from app.api.deps import Ctx, fault
+from app.api.deps import Ctx, fault, whole_count
 from app.api.mappers import persona_out, test_out, test_summary_out
 from app.domain import limits
 from app.domain.errors import NotFound, Refused
@@ -39,7 +39,7 @@ def _definition(body: TestDefinitionIn) -> TestDefinition:
         success_condition=body.success_condition,
         viewport=body.viewport,
         project_id=body.project_id,
-        checkpoints=list(body.checkpoints),
+        checkpoints=body.checkpoints,
         persona_ids=list(body.persona_ids),
     )
 
@@ -109,10 +109,7 @@ def set_personas(test_id: UUID, body: PersonaIdsIn, ctx: Ctx) -> TestOut:
 @router.post("/tests/{test_id}/personas/generate", response_model=list[PersonaOut], status_code=201)
 def generate_personas(test_id: UUID, body: GenerateForTestIn, ctx: Ctx) -> list[PersonaOut]:
     test = ctx.test(test_id)
-    count = body.count
-    if isinstance(count, float) and count.is_integer():
-        count = int(count)
-    personas = ctx.test_service.generate_personas(test, count if isinstance(count, int) else -1)
+    personas = ctx.test_service.generate_personas(test, whole_count(body.count))
     return [persona_out(p) for p in personas]
 
 

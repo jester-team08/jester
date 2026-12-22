@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Response
 
-from app.api.deps import Ctx, fault
+from app.api.deps import Ctx, fault, whole_count
 from app.api.mappers import persona_out
 from app.domain.errors import Refused
 from app.domain.types import PersonaAttributes
@@ -23,11 +23,7 @@ router = APIRouter(tags=["personas"], responses=ERROR_RESPONSES)
 
 
 def _attributes(body: PersonaAttributesIn) -> PersonaAttributes:
-    return PersonaAttributes(**body.model_dump())
-
-
-def _whole(count: object) -> object:
-    return int(count) if isinstance(count, float) and count.is_integer() else count
+    return PersonaAttributes(**dict(body))
 
 
 @router.get("/workspaces/{workspace_id}/personas", response_model=list[PersonaOut])
@@ -54,9 +50,8 @@ def generate_personas(workspace_id: UUID, body: GenerateIn, ctx: Ctx) -> list[Pe
     ctx.workspace(workspace_id)
     existing = ctx.personas_for_test(body.existing_persona_ids) if body.existing_persona_ids else []
     ctx.persona_repo.delete_unused_generated(datetime.now(UTC) - timedelta(days=1))
-    count = _whole(body.count)
     personas = ctx.persona_service.generate_personas(
-        count if isinstance(count, int) else -1, 10 - len(existing), existing
+        whole_count(body.count), 10 - len(existing), existing
     )
     return [persona_out(p) for p in personas]
 

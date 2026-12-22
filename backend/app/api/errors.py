@@ -34,6 +34,10 @@ def install(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def request_invalid(_: Request, exc: RequestValidationError) -> JSONResponse:
+        # An id in the path that is not a UUID cannot exist: the same 404 as an unknown id
+        # (SRS-NFR-SEC-03).
+        if any(tuple(e.get("loc", ()))[:1] == ("path",) for e in exc.errors()):
+            return JSONResponse({"error": "not_found"}, status_code=404)
         fields = list(dict.fromkeys(_field_name(tuple(e.get("loc", ()))) for e in exc.errors()))
         return JSONResponse({"error": "validation", "invalidFields": fields}, status_code=422)
 

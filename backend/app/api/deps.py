@@ -169,6 +169,14 @@ def get_context(
 Ctx = Annotated[Context, Depends(get_context)]
 
 
+def whole_count(count: object) -> int:
+    """The number of personas to generate; -1, which is always refused, for anything that is
+    not a whole number. JSON numbers like 3.0 count as 3; true and "3" are not numbers."""
+    if isinstance(count, float) and count.is_integer():
+        return int(count)
+    return count if isinstance(count, int) and not isinstance(count, bool) else -1
+
+
 def fault(endpoint: str) -> None:
     """Staging-only switch for SDD-ST-ERR-01: FAULT_ENDPOINT=<name> makes that endpoint fail."""
     if settings.fault_endpoint and settings.fault_endpoint == endpoint:
