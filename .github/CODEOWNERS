@@ -1,9 +1,8 @@
 # Each PR still needs 1 approval from any teammate; owners are requested automatically.
 *                    @berkeanik
-/backend/            @berkeanik @tunamyr
-/frontend/           @berkeanik @selineren
-/contract/           @berkeanik @tunamyr @selineren
+/backend/            @berkeanik @tunamyr @yigitkosar
+/frontend/           @berkeanik @selineren @acaroz
+/contract/           @berkeanik @tunamyr @selineren @yigitkosar @acaroz
 /.github/            @berkeanik
 /docker-compose.yml  @berkeanik
 /Makefile            @berkeanik
-# TODO: add Yiğit and Acar once they join the jester-team08 organisation.

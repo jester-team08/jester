@@ -1,0 +1,15 @@
+# HTTPS certificates come from Let's Encrypt; hosts are sslip.io names of the Elastic IP.
+{$APP_HOST} {
+	encode gzip
+	@api path /api/* /docs /docs/* /openapi.json /health
+	handle @api {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+{$TS_HOST} {
+	reverse_proxy test-server:4000
+}

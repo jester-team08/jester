@@ -27,10 +27,15 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://jester:jester@db:5432/jester}
       S3_ENDPOINT_URL: http://minio:9000
+      DEMO_MODE: ${DEMO_MODE:-true}
+      # The target URL check may reach the test web server inside Docker
+      TRUSTED_TARGET_HOSTS: test-server,localhost
+      TEST_SERVER_URL: http://test-server:4000
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }
       minio: { condition: service_started }
+      test-server: { condition: service_started }
 
   web:
     build: { context: ./frontend, target: dev }

@@ -1,0 +1,173 @@
+{
+  "list": {
+    "title": "Tests",
+    "subtitle": "Saved tests of this workspace. Start a test to check its target URL.",
+    "newTest": "New test",
+    "emptyTitle": "No tests yet",
+    "emptyText": "Create a test: enter the page to test, the goal in plain language and the personas that should try it.",
+    "columns": { "name": "Test name", "targetUrl": "Target URL", "project": "Project", "viewport": "Viewport", "personas": "Personas", "actions": "Actions" },
+    "start": "Start test"
+  },
+  "menu": { "edit": "Edit", "duplicate": "Duplicate", "delete": "Delete" },
+  "toast": {
+    "saved": "Test saved: {name}",
+    "updated": "Changes saved: {name}",
+    "duplicated": "Test duplicated: {name}. The login credentials were not copied; you can enter them on the Edit test screen.",
+    "deleted": "Test deleted: {name}"
+  },
+  "delete": {
+    "title": "Delete test",
+    "text": "Delete the test “{name}”? Its checkpoints, settings, login credentials and fixture files are deleted too. This cannot be undone.",
+    "confirm": "Delete test"
+  },
+  "viewport": { "mobile": "Mobile", "tablet": "Tablet", "desktop": "Desktop" },
+  "form": {
+    "titleNew": "Create test",
+    "titleEdit": "Edit test",
+    "breadcrumb": "Tests",
+    "detailsSection": "Test details",
+    "detailsSummary": "{name} · {url} · {viewport} · {personas} personas · {checkpoints} checkpoints",
+    "name": "Test name",
+    "namePlaceholder": "e.g. Sign-up flow",
+    "project": "Project",
+    "projectHelp": "The test is saved in this project.",
+    "targetUrl": "Target URL",
+    "targetUrlPlaceholder": "https://myapp.com/signup",
+    "targetUrlHelp": "The page where the personas start. It starts with http:// or https://.",
+    "goal": "Goal",
+    "goalPlaceholder": "e.g. Create an account with an email address and reach the dashboard.",
+    "goalHelp": "What should the personas try to do? 10 to 500 characters.",
+    "successCondition": "Success condition",
+    "successPlaceholder": "e.g. The dashboard shows the message “Welcome” and the user’s name.",
+    "successHelp": "What the page shows when the goal is achieved. Example: “The order confirmation page shows an order number.”",
+    "checkpoints": "Checkpoints (optional)",
+    "checkpointsHelp": "Steps on the way to the goal, in order. At most 200 characters each.",
+    "checkpointPlaceholder": "e.g. The sign-up form is shown",
+    "checkpointLabel": "Checkpoint {n}",
+    "addCheckpoint": "Add checkpoint",
+    "checkpointLimit": "You have added 5 checkpoints, the limit for one test",
+    "moveUp": "Move checkpoint {n} up",
+    "moveDown": "Move checkpoint {n} down",
+    "removeCheckpoint": "Remove checkpoint {n}",
+    "viewport": "Viewport",
+    "viewportHelp": "The browser size of the runs: mobile 390 × 844, tablet 820 × 1180, desktop 1440 × 900.",
+    "personas": "Personas",
+    "personasCounter": "{n} / 10 selected",
+    "personasHelp": "You can select up to 10 personas per test.",
+    "personasEmpty": "No personas selected yet.",
+    "selectPersonas": "Select personas",
+    "generatePersonas": "Generate random personas",
+    "removePersona": "Remove {name} from the test",
+    "generatedLabel": "generated",
+    "save": "Save test",
+    "saveChanges": "Save changes",
+    "fields": {
+      "name": "Test name", "projectId": "Project", "targetUrl": "Target URL", "goal": "Goal",
+      "successCondition": "Success condition", "checkpoints": "Checkpoints", "viewport": "Viewport",
+      "personas": "Personas", "username": "Username", "password": "Password"
+    },
+    "errors": {
+      "name": "Enter a test name of at most 80 characters",
+      "projectId": "Select a project",
+      "targetUrl": "Enter a full URL that starts with http:// or https://",
+      "goal": "The goal must be 10 to 500 characters",
+      "successCondition": "The success condition must be 10 to 300 characters",
+      "checkpoints": "Each checkpoint must be 1 to 200 characters",
+      "viewport": "Select one viewport",
+      "personas": "Select at least one persona",
+      "username": "Enter a username",
+      "password": "Enter a password"
+    }
+  },
+  "advanced": {
+    "title": "Advanced settings",
+    "subtitle": "Login credentials, allowed domains, test settings, fixture files",
+    "credentials": {
+      "title": "Login credentials (optional)",
+      "help": "Used only to log in to your product. The AI never sees the username or the password.",
+      "username": "Username",
+      "usernamePlaceholder": "e.g. tester@example.com",
+      "password": "Password",
+      "passwordNote": "A saved password is never shown again.",
+      "saved": "(saved)",
+      "change": "Change",
+      "remove": "Remove",
+      "removeNote": "The login credentials are removed when you save the changes.",
+      "undo": "Keep them"
+    },
+    "domains": {
+      "title": "Allowed domains",
+      "help": "Other domains your flow needs, for example a sign-in provider. A domain also allows its subdomains.",
+      "alwaysAllowed": "always allowed",
+      "addLabel": "Add a domain",
+      "placeholder": "e.g. auth.example.com",
+      "add": "Add",
+      "removeDomain": "Remove {host}",
+      "reasons": {
+        "host_has_scheme_port_or_path": "Enter only the host name, without https://, a port or a path",
+        "invalid_host": "This is not a valid host name",
+        "already_allowed": "This domain is already allowed"
+      }
+    },
+    "settings": {
+      "title": "Test settings",
+      "formSubmission": "Allow form submissions",
+      "formNote": "Payments and protected transactions are always blocked, whatever this setting.",
+      "extraCoverage": "Extra coverage",
+      "extraHelp": "The persona is asked about its run after every run.",
+      "video": "Record video",
+      "videoHelp": "Records a video of every run.",
+      "on": "On",
+      "off": "Off",
+      "notes": {
+        "extra_coverage_quota": "Each run of this test will use additional testing quota",
+        "video_quota": "Each run of this test will use 1 additional credit for the video recording"
+      },
+      "credits": "Each run of this test will use {credits} credits in total."
+    },
+    "fixtures": {
+      "title": "Fixture files (optional)",
+      "help": "Files that the personas can use in upload forms. Up to 5 files, 10 MB each. Executable files are not allowed.",
+      "choose": "Choose files",
+      "uploading": "Uploading…",
+      "limit": "You have added 5 files, the limit for one test",
+      "removeFile": "Remove {name}",
+      "reasons": {
+        "executable_file": "{name}: executable files are not allowed",
+        "file_too_large": "{name}: the file is larger than 10 MB",
+        "fixture_limit": "{name}: a test can have at most 5 fixture files",
+        "duplicate_file_name": "{name}: a file with this name is already attached",
+        "empty_file": "{name}: the file is empty",
+        "invalid_file_name": "{name}: the file name is not valid"
+      }
+    }
+  },
+  "start": {
+    "checkingTitle": "Checking the target URL",
+    "checkingText": "Jester sends a request to {url}. This can take up to 30 seconds.",
+    "passedTitle": "The target URL check passed",
+    "passedText": "The test “{name}” is ready to run.",
+    "versionNote": "Running a test with personas is not part of this version, so no personas are run.",
+    "readyTitle": "The test is ready to run",
+    "refusedTitle": "The test was not started",
+    "warningTitle": "The target URL answered with an error",
+    "warningText": "The page answered with “{statusText}” ({status}). Check the target URL, or start the test anyway.",
+    "startAnyway": "Start anyway",
+    "editTest": "Edit test",
+    "reasons": {
+      "dns": "The host could not be resolved. Check the domain name in the target URL.",
+      "connection": "The connection to the target URL failed.",
+      "tls": "The secure connection (TLS handshake) to the target URL failed.",
+      "timeout": "No response arrived within 30 seconds.",
+      "server_error": "The server answered with an error ({status}).",
+      "private_address": "The target URL points to a private network address.",
+      "local_test": "This is a local test. Local tests are started with the Jester CLI, which comes in a later version.",
+      "invalid_url": "The target URL is not valid."
+    },
+    "status": {
+      "400": "Bad request", "401": "Unauthorized", "403": "Forbidden", "404": "Page not found",
+      "405": "Method not allowed", "408": "Request timeout", "410": "Gone", "429": "Too many requests",
+      "other": "Client error"
+    }
+  }
+}

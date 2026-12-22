@@ -1,0 +1,43 @@
+{
+  "appName": "Jester",
+  "nav": { "tests": "Testler", "personas": "Personalar", "menu": "Ana menü" },
+  "workspace": {
+    "label": "Çalışma alanı",
+    "personal": "Kişisel çalışma alanı ({name})",
+    "team": "{name} (ekip)",
+    "switch": "Çalışma alanını değiştir"
+  },
+  "language": { "label": "Dil", "en": "English", "tr": "Türkçe" },
+  "demo": {
+    "menu": "Demo",
+    "demoAccount": "Demo hesabı (veri seti D1)",
+    "emptyAccount": "Boş demo hesabı (veri seti D0)",
+    "reset": "Demo verilerini sıfırla",
+    "resetDone": "Demo verileri yeniden yüklendi.",
+    "current": "Şu anki"
+  },
+  "actions": {
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "duplicate": "Kopyala",
+    "remove": "Kaldır",
+    "add": "Ekle",
+    "more": "{name} için diğer işlemler",
+    "back": "Geri"
+  },
+  "counter": "{n} / {max}",
+  "loading": "Yükleniyor…",
+  "saving": "Kaydediliyor…",
+  "errors": {
+    "internal": "Bizim tarafımızda bir sorun oluştu ve değişikliğiniz kaydedilmedi. Lütfen tekrar deneyin. Sorun devam ederse ekibe şu referans numarasını iletin: {ref}",
+    "network": "Jester sunucuya ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+    "notFound": "Bu öğe yok ya da onu açma izniniz yok.",
+    "unknown": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
+  },
+  "summary": "{item} kaydedilmedi. Şu alanları kontrol edin: {fields}.",
+  "items": { "persona": "Persona", "test": "Test" },
+  "notFoundPage": { "title": "Sayfa bulunamadı", "back": "Testlere git" }
+}

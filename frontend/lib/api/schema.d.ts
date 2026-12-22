@@ -4,6 +4,438 @@
  */
 
 export interface paths {
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_v1_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/demo/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reset Demo
+         * @description Reloads demo data D0 and D1 (SDD Section 2). Only when DEMO_MODE=true.
+         */
+        post: operations["reset_demo_api_v1_demo_reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/personas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Personas
+         * @description UC05-S01/S02: My personas = the individual workspace, Team personas = a team workspace.
+         */
+        get: operations["list_personas_api_v1_workspaces__workspace_id__personas_get"];
+        put?: never;
+        /**
+         * Create Persona
+         * @description UC09-S02 Save persona; UC09-S03 names every invalid field (422).
+         */
+        post: operations["create_persona_api_v1_workspaces__workspace_id__personas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/personas/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Generate Personas
+         * @description UC10 for a test that is not saved yet. The ids go into TestDefinition.personaIds.
+         */
+        post: operations["generate_personas_api_v1_workspaces__workspace_id__personas_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Persona */
+        get: operations["get_persona_api_v1_personas__persona_id__get"];
+        /**
+         * Update Persona
+         * @description UC05-S04 Edit (opens UC09-S02 with the saved values).
+         */
+        put: operations["update_persona_api_v1_personas__persona_id__put"];
+        post?: never;
+        /**
+         * Delete Persona
+         * @description After the confirmation; removes the persona from its tests (SRS-FR-SET-18).
+         */
+        delete: operations["delete_persona_api_v1_personas__persona_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Duplicate Persona */
+        post: operations["duplicate_persona_api_v1_personas__persona_id__duplicate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/share-to-team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save To Team Library
+         * @description UC05-S04 Save to team personas (SRS-FR-PLT-23).
+         */
+        post: operations["save_to_team_library_api_v1_personas__persona_id__share_to_team_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/save-to-library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save To Library
+         * @description UC10-S02 Save to library on a generated persona.
+         */
+        post: operations["save_to_library_api_v1_personas__persona_id__save_to_library_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/using-tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Using Tests
+         * @description The tests listed in the delete confirmation (UC05-S05).
+         */
+        get: operations["get_using_tests_api_v1_personas__persona_id__using_tests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Tests
+         * @description UC07-S01 (no tests yet), UC07-S05 and UC27-S01 (the saved tests).
+         */
+        get: operations["list_tests_api_v1_workspaces__workspace_id__tests_get"];
+        put?: never;
+        /**
+         * Create Test
+         * @description UC07-S02 Save test; UC07-S03 names the invalid fields (422).
+         */
+        post: operations["create_test_api_v1_workspaces__workspace_id__tests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Test */
+        get: operations["get_test_api_v1_tests__test_id__get"];
+        /**
+         * Update Test
+         * @description UC27-S02 Save changes: the same checks as Create Test (SRS-FR-SET-03).
+         */
+        put: operations["update_test_api_v1_tests__test_id__put"];
+        post?: never;
+        /**
+         * Delete Test
+         * @description UC27-S06 Delete test, after the confirmation (SRS-FR-SET-04).
+         */
+        delete: operations["delete_test_api_v1_tests__test_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duplicate Test
+         * @description UC27-S05: a copy without the login credentials.
+         */
+        post: operations["duplicate_test_api_v1_tests__test_id__duplicate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/personas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Personas */
+        put: operations["set_personas_api_v1_tests__test_id__personas_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/personas/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate Personas */
+        post: operations["generate_personas_api_v1_tests__test_id__personas_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/personas/{persona_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Persona */
+        delete: operations["remove_persona_api_v1_tests__test_id__personas__persona_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/credentials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Credentials
+         * @description Stored encrypted; the response has only the masked password (SRS-NFR-SEC-01).
+         */
+        put: operations["set_credentials_api_v1_tests__test_id__credentials_put"];
+        post?: never;
+        /** Remove Credentials */
+        delete: operations["remove_credentials_api_v1_tests__test_id__credentials_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/allowed-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Allowed Domain */
+        post: operations["add_allowed_domain_api_v1_tests__test_id__allowed_domains_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/allowed-domains/{host}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Allowed Domain */
+        delete: operations["remove_allowed_domain_api_v1_tests__test_id__allowed_domains__host__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Settings */
+        put: operations["change_settings_api_v1_tests__test_id__settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/fixture-files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload Fixture File
+         * @description UC27-S02/S04: up to 5 files of at most 10 MB, no executables (SET-42, SET-43).
+         */
+        post: operations["upload_fixture_file_api_v1_tests__test_id__fixture_files_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/fixture-files/{file_name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Fixture File */
+        delete: operations["remove_fixture_file_api_v1_tests__test_id__fixture_files__file_name__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tests/{test_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Test
+         * @description Only the target URL check: no test execution is created and no personas run.
+         */
+        post: operations["start_test_api_v1_tests__test_id__start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -24,7 +456,432 @@ export interface paths {
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        /** AllowedDomainsOut */
+        AllowedDomainsOut: {
+            /** Targetdomain */
+            targetDomain: string | null;
+            /** Alloweddomains */
+            allowedDomains: string[];
+        };
+        /** Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post */
+        Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
+        /** CredentialsIn */
+        CredentialsIn: {
+            /** Username */
+            username?: string | null;
+            /** Password */
+            password?: string | null;
+        };
+        /** CredentialsOut */
+        CredentialsOut: {
+            /** Username */
+            username: string;
+            /** Maskedpassword */
+            maskedPassword: string;
+        };
+        /** DemoResetOut */
+        DemoResetOut: {
+            /**
+             * Status
+             * @default ok
+             * @constant
+             */
+            status: "ok";
+        };
+        /** FixtureFileOut */
+        FixtureFileOut: {
+            /** Filename */
+            fileName: string;
+            /** Sizebytes */
+            sizeBytes: number;
+        };
+        /** GenerateForTestIn */
+        GenerateForTestIn: {
+            /** Count */
+            count?: number | null;
+        };
+        /** GenerateIn */
+        GenerateIn: {
+            /** Count */
+            count?: number | null;
+            /**
+             * Existingpersonaids
+             * @description Personas already chosen for the unsaved test
+             */
+            existingPersonaIds?: string[];
+        };
+        /** HostIn */
+        HostIn: {
+            /** Host */
+            host?: string | null;
+        };
+        /** InternalError */
+        InternalError: {
+            /**
+             * Error
+             * @default internal
+             * @constant
+             */
+            error: "internal";
+            /** Referenceid */
+            referenceId: string;
+        };
+        /** MeOut */
+        MeOut: {
+            user: components["schemas"]["UserOut"];
+            /** Workspaces */
+            workspaces: components["schemas"]["WorkspaceOut"][];
+            /** Demomode */
+            demoMode: boolean;
+            /**
+             * Account
+             * @enum {string}
+             */
+            account: "demo" | "empty";
+        };
+        /** NotFoundError */
+        NotFoundError: {
+            /**
+             * Error
+             * @default not_found
+             * @constant
+             */
+            error: "not_found";
+        };
+        /** PersonaAttributesIn */
+        PersonaAttributesIn: {
+            /** Name */
+            name?: string | null;
+            /** Openness */
+            openness?: number | null;
+            /** Conscientiousness */
+            conscientiousness?: number | null;
+            /** Extraversion */
+            extraversion?: number | null;
+            /** Agreeableness */
+            agreeableness?: number | null;
+            /** Neuroticism */
+            neuroticism?: number | null;
+            /** Age */
+            age?: number | null;
+            /**
+             * Gender
+             * @description female, male, non_binary, prefer_not_to_say
+             */
+            gender?: string | null;
+            /**
+             * Country
+             * @description ISO 3166-1 alpha-2 code, e.g. TR
+             */
+            country?: string | null;
+            /** Occupation */
+            occupation?: string | null;
+            /**
+             * Usualdevice
+             * @description phone, tablet, laptop, desktop
+             */
+            usualDevice?: string | null;
+            /**
+             * Techfamiliarity
+             * @description tech_native, experienced, inexperienced
+             */
+            techFamiliarity?: string | null;
+        };
+        /** PersonaIdsIn */
+        PersonaIdsIn: {
+            /** Personaids */
+            personaIds: string[];
+        };
+        /** PersonaOut */
+        PersonaOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Openness */
+            openness: number;
+            /** Conscientiousness */
+            conscientiousness: number;
+            /** Extraversion */
+            extraversion: number;
+            /** Agreeableness */
+            agreeableness: number;
+            /** Neuroticism */
+            neuroticism: number;
+            /** Age */
+            age: number;
+            /**
+             * Gender
+             * @enum {string}
+             */
+            gender: "female" | "male" | "non_binary" | "prefer_not_to_say";
+            /** Country */
+            country: string;
+            /** Occupation */
+            occupation: string;
+            /**
+             * Usualdevice
+             * @enum {string}
+             */
+            usualDevice: "phone" | "tablet" | "laptop" | "desktop";
+            /**
+             * Techfamiliarity
+             * @enum {string}
+             */
+            techFamiliarity: "tech_native" | "experienced" | "inexperienced";
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "built" | "generated";
+            /** Libraryid */
+            libraryId: string | null;
+            /** Workspaceid */
+            workspaceId: string | null;
+            /** Isteam */
+            isTeam: boolean;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+        };
+        /** RefusedError */
+        RefusedError: {
+            /**
+             * Error
+             * @default refused
+             * @constant
+             */
+            error: "refused";
+            /** Code */
+            code: string;
+            /** Maxallowed */
+            maxAllowed?: number | null;
+        };
+        /** SaveToLibraryIn */
+        SaveToLibraryIn: {
+            /**
+             * Workspaceid
+             * Format: uuid
+             */
+            workspaceId: string;
+        };
+        /** SettingsIn */
+        SettingsIn: {
+            /** Formsubmission */
+            formSubmission: boolean;
+            /** Extracoverage */
+            extraCoverage: boolean;
+            /** Videorecording */
+            videoRecording: boolean;
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            /** Formsubmission */
+            formSubmission: boolean;
+            /** Extracoverage */
+            extraCoverage: boolean;
+            /** Videorecording */
+            videoRecording: boolean;
+            /** Notes */
+            notes: ("extra_coverage_quota" | "video_quota")[];
+        };
+        /** ShareToTeamIn */
+        ShareToTeamIn: {
+            /**
+             * Teamworkspaceid
+             * Format: uuid
+             */
+            teamWorkspaceId: string;
+        };
+        /** StartOut */
+        StartOut: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "passed" | "warning" | "refused";
+            /** Httpstatus */
+            httpStatus: number | null;
+            /** Reasoncode */
+            reasonCode: string | null;
+        };
+        /** TestDefinitionIn */
+        TestDefinitionIn: {
+            /** Name */
+            name?: string | null;
+            /** Targeturl */
+            targetUrl?: string | null;
+            /** Goal */
+            goal?: string | null;
+            /** Successcondition */
+            successCondition?: string | null;
+            /**
+             * Viewport
+             * @description mobile, tablet, desktop
+             * @default desktop
+             */
+            viewport: string | null;
+            /** Projectid */
+            projectId?: string | null;
+            /** Checkpoints */
+            checkpoints?: string[];
+            /** Personaids */
+            personaIds?: string[];
+        };
+        /** TestOut */
+        TestOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Targeturl */
+            targetUrl: string;
+            /** Targetdomain */
+            targetDomain: string | null;
+            /** Goal */
+            goal: string;
+            /** Successcondition */
+            successCondition: string;
+            /**
+             * Viewport
+             * @enum {string}
+             */
+            viewport: "mobile" | "tablet" | "desktop";
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
+            /** Projectname */
+            projectName: string;
+            /**
+             * Workspaceid
+             * Format: uuid
+             */
+            workspaceId: string;
+            /** Islocal */
+            isLocal: boolean;
+            /** Checkpoints */
+            checkpoints: string[];
+            /** Personas */
+            personas: components["schemas"]["PersonaOut"][];
+            /** Alloweddomains */
+            allowedDomains: string[];
+            credentials: components["schemas"]["CredentialsOut"] | null;
+            /** Formsubmission */
+            formSubmission: boolean;
+            /** Extracoverage */
+            extraCoverage: boolean;
+            /** Videorecording */
+            videoRecording: boolean;
+            /** Fixturefiles */
+            fixtureFiles: components["schemas"]["FixtureFileOut"][];
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** TestSummaryOut */
+        TestSummaryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Targeturl */
+            targetUrl: string;
+            /** Projectname */
+            projectName: string;
+            /**
+             * Viewport
+             * @enum {string}
+             */
+            viewport: "mobile" | "tablet" | "desktop";
+            /** Personacount */
+            personaCount: number;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** UserOut */
+        UserOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Email */
+            email: string;
+        };
+        /** UsingTestOut */
+        UsingTestOut: {
+            /**
+             * Testid
+             * Format: uuid
+             */
+            testId: string;
+            /** Name */
+            name: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /**
+             * Error
+             * @default validation
+             * @constant
+             */
+            error: "validation";
+            /** Invalidfields */
+            invalidFields: string[];
+        };
+        /** WorkspaceOut */
+        WorkspaceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "individual" | "team";
+            /** Name */
+            name: string;
+            /**
+             * Defaultprojectid
+             * Format: uuid
+             */
+            defaultProjectId: string;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;
@@ -33,6 +890,1528 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    me_api_v1_me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    reset_demo_api_v1_demo_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoResetOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    list_personas_api_v1_workspaces__workspace_id__personas_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"][];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    create_persona_api_v1_workspaces__workspace_id__personas_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonaAttributesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    generate_personas_api_v1_workspaces__workspace_id__personas_generate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"][];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    get_persona_api_v1_personas__persona_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    update_persona_api_v1_personas__persona_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonaAttributesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    delete_persona_api_v1_personas__persona_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    duplicate_persona_api_v1_personas__persona_id__duplicate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    save_to_team_library_api_v1_personas__persona_id__share_to_team_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareToTeamIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    save_to_library_api_v1_personas__persona_id__save_to_library_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveToLibraryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    get_using_tests_api_v1_personas__persona_id__using_tests_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsingTestOut"][];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    list_tests_api_v1_workspaces__workspace_id__tests_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestSummaryOut"][];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    create_test_api_v1_workspaces__workspace_id__tests_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestDefinitionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    get_test_api_v1_tests__test_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    update_test_api_v1_tests__test_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestDefinitionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    delete_test_api_v1_tests__test_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    duplicate_test_api_v1_tests__test_id__duplicate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    set_personas_api_v1_tests__test_id__personas_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonaIdsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    generate_personas_api_v1_tests__test_id__personas_generate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateForTestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonaOut"][];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    remove_persona_api_v1_tests__test_id__personas__persona_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    set_credentials_api_v1_tests__test_id__credentials_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CredentialsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    remove_credentials_api_v1_tests__test_id__credentials_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    add_allowed_domain_api_v1_tests__test_id__allowed_domains_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HostIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedDomainsOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    remove_allowed_domain_api_v1_tests__test_id__allowed_domains__host__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+                host: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedDomainsOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    change_settings_api_v1_tests__test_id__settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    upload_fixture_file_api_v1_tests__test_id__fixture_files_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_fixture_file_api_v1_tests__test_id__fixture_files_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FixtureFileOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    remove_fixture_file_api_v1_tests__test_id__fixture_files__file_name__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+                file_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
+    start_test_api_v1_tests__test_id__start_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-demo-account"?: string | null;
+            };
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartOut"];
+                };
+            };
+            /** @description Not found, or not yours (SRS-NFR-SEC-03) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotFoundError"];
+                };
+            };
+            /** @description Invalid fields or refused */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationError"] | components["schemas"]["RefusedError"];
+                };
+            };
+            /** @description Internal error with a reference number */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalError"];
+                };
+            };
+        };
+    };
     health_health_get: {
         parameters: {
             query?: never;
