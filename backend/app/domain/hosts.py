@@ -4,6 +4,8 @@ import ipaddress
 import re
 from urllib.parse import urlsplit
 
+from app.domain.text import is_storable
+
 _LABEL = re.compile(r"^(?!-)[a-z0-9-]{1,63}(?<!-)$")
 
 # Reason codes of Test.addAllowedDomain() and the English text of SRS B UC27-S04
@@ -47,6 +49,8 @@ def url_host(url: str) -> str | None:
 
 def is_absolute_http_url(url: object) -> bool:
     if not isinstance(url, str) or not url or any(c.isspace() for c in url):
+        return False
+    if not is_storable(url):
         return False
     try:
         parts = urlsplit(url)

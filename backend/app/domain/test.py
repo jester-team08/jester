@@ -12,6 +12,7 @@ from app.domain import hosts, limits
 from app.domain.enums import Viewport, parse_enum
 from app.domain.errors import Refused
 from app.domain.persona import Persona
+from app.domain.text import is_storable
 from app.domain.types import TargetUrlCheckResult, TestDefinition
 
 if TYPE_CHECKING:
@@ -61,7 +62,9 @@ class Checkpoint:
 
     def validate(self) -> bool:
         d = self.description
-        return isinstance(d, str) and bool(d.strip()) and len(d) <= self.MAX_LENGTH
+        return (
+            isinstance(d, str) and bool(d.strip()) and len(d) <= self.MAX_LENGTH and is_storable(d)
+        )
 
 
 class TestCredentials:
@@ -106,6 +109,8 @@ class FixtureFile:
     def get_refusal_reason(self) -> str | None:
         name = self.file_name
         if not isinstance(name, str) or not name.strip() or len(name) > limits.FILE_NAME_MAX:
+            return INVALID_FILE_NAME
+        if not is_storable(name):
             return INVALID_FILE_NAME
         if "/" in name or "\\" in name or name in (".", ".."):
             return INVALID_FILE_NAME
@@ -165,7 +170,12 @@ class Test:
     def validate(self) -> list[str]:
         errors: list[str] = []
         n = self.name
-        if not isinstance(n, str) or not n.strip() or len(n) > limits.TEST_NAME_MAX:
+        if (
+            not isinstance(n, str)
+            or not n.strip()
+            or len(n) > limits.TEST_NAME_MAX
+            or not is_storable(n)
+        ):
             errors.append("name")
         if not hosts.is_absolute_http_url(self.target_url):
             errors.append("targetUrl")
@@ -378,7 +388,12 @@ class Test:
 
 
 def _length_between(value: object, low: int, high: int) -> bool:
-    return isinstance(value, str) and low <= len(value.strip()) and len(value) <= high
+    return (
+        isinstance(value, str)
+        and low <= len(value.strip())
+        and len(value) <= high
+        and is_storable(value)
+    )
 
 
 def generate_distinct_personas(

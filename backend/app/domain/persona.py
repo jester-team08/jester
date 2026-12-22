@@ -11,6 +11,7 @@ import pycountry
 
 from app.domain import limits
 from app.domain.enums import Device, Gender, PersonaSource, TechFamiliarity, parse_enum
+from app.domain.text import is_storable
 from app.domain.types import PersonaAttributes
 
 if TYPE_CHECKING:
@@ -201,7 +202,12 @@ class Persona:
         """Names of all invalid fields at once (SRS-FR-SET-27), in API field names."""
         errors: list[str] = []
         name = self.name
-        if not isinstance(name, str) or not name.strip() or len(name) > self.MAX_NAME_LENGTH:
+        if (
+            not isinstance(name, str)
+            or not name.strip()
+            or len(name) > self.MAX_NAME_LENGTH
+            or not is_storable(name)
+        ):
             errors.append("name")
         for trait in TRAITS:
             v = getattr(self, trait)
@@ -214,7 +220,12 @@ class Persona:
         if not isinstance(self.country, str) or self.country not in _COUNTRY_SET:
             errors.append("country")
         occ = self.occupation
-        if not isinstance(occ, str) or not occ.strip() or len(occ) > limits.OCCUPATION_MAX:
+        if (
+            not isinstance(occ, str)
+            or not occ.strip()
+            or len(occ) > limits.OCCUPATION_MAX
+            or not is_storable(occ)
+        ):
             errors.append("occupation")
         if not isinstance(self.usual_device, Device):
             errors.append("usualDevice")

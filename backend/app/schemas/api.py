@@ -1,17 +1,20 @@
 """Request and response models: the API contract (docs/api-contract.md).
 
-JSON uses camelCase. Input fields are loosely typed on purpose, so that validate() of the
-domain can name every invalid field at once (SRS-FR-SET-27) instead of the first type error.
+JSON uses camelCase. The form fields are not checked here on purpose (``Unchecked``): the
+contract shows their types, but validate() of the domain names every invalid field at once
+(SRS-FR-SET-27). A check here would name only the type errors, and would turn true into 1.
 """
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, SkipValidation
 from pydantic.alias_generators import to_camel
 
 Number = int | float
+UncheckedText = Annotated[str | None, SkipValidation]
+UncheckedNumber = Annotated[Number | None, SkipValidation]
 
 
 class Model(BaseModel):
@@ -78,18 +81,18 @@ TechFamiliarity = Literal["tech_native", "experienced", "inexperienced"]
 
 
 class PersonaAttributesIn(Model):
-    name: str | None = None
-    openness: Number | None = None
-    conscientiousness: Number | None = None
-    extraversion: Number | None = None
-    agreeableness: Number | None = None
-    neuroticism: Number | None = None
-    age: Number | None = None
-    gender: str | None = Field(None, description="female, male, non_binary, prefer_not_to_say")
-    country: str | None = Field(None, description="ISO 3166-1 alpha-2 code, e.g. TR")
-    occupation: str | None = None
-    usual_device: str | None = Field(None, description="phone, tablet, laptop, desktop")
-    tech_familiarity: str | None = Field(
+    name: UncheckedText = None
+    openness: UncheckedNumber = None
+    conscientiousness: UncheckedNumber = None
+    extraversion: UncheckedNumber = None
+    agreeableness: UncheckedNumber = None
+    neuroticism: UncheckedNumber = None
+    age: UncheckedNumber = None
+    gender: UncheckedText = Field(None, description="female, male, non_binary, prefer_not_to_say")
+    country: UncheckedText = Field(None, description="ISO 3166-1 alpha-2 code, e.g. TR")
+    occupation: UncheckedText = None
+    usual_device: UncheckedText = Field(None, description="phone, tablet, laptop, desktop")
+    tech_familiarity: UncheckedText = Field(
         None, description="tech_native, experienced, inexperienced"
     )
 
@@ -116,14 +119,14 @@ class PersonaOut(Model):
 
 
 class GenerateIn(Model):
-    count: Number | None = None
+    count: UncheckedNumber = None
     existing_persona_ids: list[UUID] = Field(
         default_factory=list, description="Personas already chosen for the unsaved test"
     )
 
 
 class GenerateForTestIn(Model):
-    count: Number | None = None
+    count: UncheckedNumber = None
 
 
 class ShareToTeamIn(Model):
@@ -143,13 +146,13 @@ class UsingTestOut(Model):
 
 
 class TestDefinitionIn(Model):
-    name: str | None = None
-    target_url: str | None = None
-    goal: str | None = None
-    success_condition: str | None = None
-    viewport: str | None = Field("desktop", description="mobile, tablet, desktop")
+    name: UncheckedText = None
+    target_url: UncheckedText = None
+    goal: UncheckedText = None
+    success_condition: UncheckedText = None
+    viewport: UncheckedText = Field("desktop", description="mobile, tablet, desktop")
     project_id: UUID | None = None
-    checkpoints: list[str] = Field(default_factory=list)
+    checkpoints: Annotated[list[str], SkipValidation] = Field(default_factory=list)
     persona_ids: list[UUID] = Field(default_factory=list)
 
 
@@ -202,8 +205,8 @@ class PersonaIdsIn(Model):
 
 
 class CredentialsIn(Model):
-    username: str | None = None
-    password: str | None = None
+    username: UncheckedText = None
+    password: UncheckedText = None
 
 
 class HostIn(Model):

@@ -8,6 +8,7 @@ from app.domain.enums import TargetCheckStatus
 from app.domain.errors import Refused, ValidationFailed
 from app.domain.persona import Persona
 from app.domain.test import CredentialCipher, FixtureFile, TargetUrlChecker, Test
+from app.domain.text import is_storable
 from app.domain.types import TargetUrlCheckResult, TestDefinition
 from app.domain.workspace import Project
 from app.services.ports import FileStorage, PersonaRepository, TestRepository
@@ -129,9 +130,10 @@ class TestService:
             not isinstance(username, str)
             or not username.strip()
             or len(username) > limits.USERNAME_MAX
+            or not is_storable(username)
         ):
             errors.append("username")
-        if not isinstance(password, str) or not password:
+        if not isinstance(password, str) or not password or not is_storable(password):
             errors.append("password")
         if errors:
             raise ValidationFailed(errors)

@@ -33,11 +33,15 @@ All paths start with `/api/v1`. JSON uses camelCase. Enum values are identifiers
 ## Errors, the same everywhere
 
 - `422 {"error":"validation","invalidFields":["name","openness","age"]}`: every invalid field at once.
+  A wrong JSON type counts as an invalid value (`true` or `"30"` is not a number), and so does text
+  with a null character. An unreadable body gives `["body"]`.
 - `422 {"error":"refused","code":"persona_limit","maxAllowed":10}`. Codes: `persona_limit`,
   `too_many_to_generate`, `executable_file`, `file_too_large`, `fixture_limit`,
   `duplicate_file_name`, `empty_file`, `invalid_file_name`, `host_has_scheme_port_or_path`,
   `invalid_host`, `already_allowed`, `not_in_library`, `already_in_library`, `running_execution`.
-- `404 {"error":"not_found"}`: not found or not yours, with the same answer (SRS-NFR-SEC-03).
+- `404 {"error":"not_found"}`: not found, not yours, or not a valid id, with the same answer
+  (SRS-NFR-SEC-03).
+- `405 {"error":"http","status":405}`: the path exists, but not with this method.
 - `500 {"error":"internal","referenceId":"ERR-7F3K2"}`: details only in the log (SRS-NFR-ERR-01).
 
 Target URL check reason codes: `ok`, `client_error`, `server_error`, `timeout`, `dns`,
