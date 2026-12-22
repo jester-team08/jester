@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     s3_bucket: str = "jester-fixtures"
     s3_access_key: str = "jester"
     s3_secret_key: str = "jester-secret"
-    s3_region: str = "eu-central-1"
+    s3_region: str = "eu-north-1"
 
     cors_origins: list[str] = ["http://localhost:3000"]
 
