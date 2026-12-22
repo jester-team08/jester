@@ -85,6 +85,7 @@ export function PersonaCard({
     <article
       data-testid="persona-card"
       data-name={persona.name}
+      data-persona-id={persona.id}
       data-disabled={disabled || undefined}
       className={cx(
         "rounded-lg border bg-white p-4 transition-colors",
