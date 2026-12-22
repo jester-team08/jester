@@ -61,7 +61,10 @@ test("SDD-AT-SET-12 and SET-14 actions on generated personas; kept with the save
   const before = await cards.nth(0).getByTestId("persona-ocean").textContent();
   await cards.nth(0).getByRole("button", { name: "Regenerate" }).click();
   await expect(cards.nth(0).getByTestId("persona-ocean")).not.toHaveText(before ?? "");
-  const savedName = await cards.nth(1).locator("h3").textContent();
+  // A generated name can repeat a demo persona's name (e.g. "Cautious Kemal"), so the saved
+  // persona is found by its id, which cannot match two cards.
+  const savedId = await cards.nth(1).getAttribute("data-persona-id");
+  expect(savedId).toBeTruthy();
   await cards.nth(1).getByRole("button", { name: "Save to library" }).click();
   await expect(cards.nth(1)).toContainText("In My personas");
   await cards.nth(2).getByRole("button", { name: "Edit" }).click();
@@ -76,9 +79,10 @@ test("SDD-AT-SET-12 and SET-14 actions on generated personas; kept with the save
   await fillTest(page, { name: "Generated personas", url: "https://myapp.com" });
   await page.getByRole("button", { name: "Save test" }).click();
   await row(page, "Generated personas").getByRole("link").click();
-  await expect(page.getByTestId("selected-personas")).toContainText("Edited Ece");
+  // The hidden Create test page stays in the DOM (cacheComponents), so check only the visible list.
+  await expect(page.getByTestId("selected-personas").filter({ visible: true })).toContainText("Edited Ece");
   await page.getByRole("navigation").getByRole("link", { name: "Personas" }).click();
-  await expect(page.locator(`[data-testid="persona-card"][data-name="${savedName}"]`)).toBeVisible();
+  await expect(page.locator(`[data-testid="persona-card"][data-persona-id="${savedId}"]`)).toBeVisible();
   await expect(page.locator('[data-testid="persona-card"][data-name="Edited Ece"]')).toHaveCount(0);
 });
 

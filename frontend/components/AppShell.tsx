@@ -39,80 +39,84 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-5">
-        <Link href="/tests" className="px-2 text-lg font-bold text-slate-900">
-          {t("common.appName")}
-        </Link>
-        <div className="mt-2 px-2">
-          {me && workspace ? (
-            me.workspaces.length > 1 ? (
-              <select
-                aria-label={t("common.workspace.switch")}
-                value={workspace.id}
-                onChange={(e) => setWorkspaceId(e.target.value)}
-                className={smallSelect}
-                data-testid="workspace-switcher"
-              >
-                {me.workspaces.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {workspaceLabel(w, t)}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <p className="text-xs text-slate-500">{workspaceLabel(workspace, t)}</p>
-            )
-          ) : (
-            <p className="text-xs text-slate-400">{t("common.loading")}</p>
-          )}
-        </div>
-        <Suspense fallback={<NavLinks pathname="" />}>
-          <ActiveNavLinks />
-        </Suspense>
-
-        <div className="mt-auto space-y-4 px-2">
-          <div>
-            <p className="mb-1 text-xs font-medium text-slate-500">{t("common.language.label")}</p>
-            <div className="flex gap-1" role="group" aria-label={t("common.language.label")}>
-              {LOCALES.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  lang={l}
-                  aria-pressed={locale === l}
-                  onClick={() => setLocale(l)}
-                  className={cx(
-                    "rounded-md px-2.5 py-1 text-xs font-medium",
-                    locale === l ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200",
-                  )}
+      {/* The outer aside stretches to the height of the page, so its background and border
+          reach the bottom of long pages; the inner column stays in view while scrolling. */}
+      <aside className="w-64 shrink-0 border-r border-slate-200 bg-white">
+        <div className="sticky top-0 flex h-screen flex-col px-4 py-5">
+          <Link href="/tests" className="px-2 text-lg font-bold text-slate-900">
+            {t("common.appName")}
+          </Link>
+          <div className="mt-2 px-2">
+            {me && workspace ? (
+              me.workspaces.length > 1 ? (
+                <select
+                  aria-label={t("common.workspace.switch")}
+                  value={workspace.id}
+                  onChange={(e) => setWorkspaceId(e.target.value)}
+                  className={smallSelect}
+                  data-testid="workspace-switcher"
                 >
-                  {t(`common.language.${l}`)}
-                </button>
-              ))}
-            </div>
+                  {me.workspaces.map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {workspaceLabel(w, t)}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <p className="text-xs text-slate-500">{workspaceLabel(workspace, t)}</p>
+              )
+            ) : (
+              <p className="text-xs text-slate-400">{t("common.loading")}</p>
+            )}
           </div>
-          {me?.demoMode && (
-            <div className="rounded-md border border-amber-200 bg-amber-50 p-2" data-testid="demo-menu">
-              <p className="mb-1 text-xs font-semibold text-amber-800">{t("common.demo.menu")}</p>
-              <select
-                aria-label={t("common.demo.menu")}
-                value={account}
-                onChange={(e) => setAccount(e.target.value as "demo" | "empty")}
-                className={smallSelect}
-              >
-                <option value="demo">{t("common.demo.demoAccount")}</option>
-                <option value="empty">{t("common.demo.emptyAccount")}</option>
-              </select>
-              <Button
-                size="sm"
-                className="mt-2 w-full"
-                onClick={() => reset.mutate()}
-                disabled={reset.isPending}
-              >
-                {t("common.demo.reset")}
-              </Button>
+          <Suspense fallback={<NavLinks pathname="" />}>
+            <ActiveNavLinks />
+          </Suspense>
+
+          <div className="mt-auto space-y-4 px-2">
+            <div>
+              <p className="mb-1 text-xs font-medium text-slate-500">{t("common.language.label")}</p>
+              <div className="flex gap-1" role="group" aria-label={t("common.language.label")}>
+                {LOCALES.map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    lang={l}
+                    aria-pressed={locale === l}
+                    onClick={() => setLocale(l)}
+                    className={cx(
+                      "rounded-md px-2.5 py-1 text-xs font-medium",
+                      locale === l ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200",
+                    )}
+                  >
+                    {t(`common.language.${l}`)}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
+            {me?.demoMode && (
+              <div className="rounded-md border border-amber-200 bg-amber-50 p-2" data-testid="demo-menu">
+                <p className="mb-1 text-xs font-semibold text-amber-800">{t("common.demo.menu")}</p>
+                <select
+                  aria-label={t("common.demo.menu")}
+                  value={account}
+                  onChange={(e) => setAccount(e.target.value as "demo" | "empty")}
+                  className={smallSelect}
+                >
+                  <option value="demo">{t("common.demo.demoAccount")}</option>
+                  <option value="empty">{t("common.demo.emptyAccount")}</option>
+                </select>
+                <Button
+                  size="sm"
+                  className="mt-2 w-full"
+                  onClick={() => reset.mutate()}
+                  disabled={reset.isPending}
+                >
+                  {t("common.demo.reset")}
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </aside>
       <main className="min-w-0 flex-1 bg-slate-50">{children}</main>

@@ -76,3 +76,16 @@ test("SDD-ST-CON-01 English by default; Turkish after the switch", async ({ page
   await page.getByRole("button", { name: "Testi kaydet" }).click();
   await expect(page.getByText("http:// veya https:// ile başlayan tam bir URL girin")).toBeVisible();
 });
+
+test("The left menu background reaches the bottom of a long page", async ({ page }) => {
+  await page.goto("/tests");
+  await page.getByRole("button", { name: "More actions for Sign-up flow", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Edit" }).click();
+  await expect(page.getByLabel("Goal")).toBeVisible();
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(pageHeight).toBeGreaterThan(720); // Edit test is longer than the window
+  const aside = await page.locator("aside").boundingBox();
+  expect(aside?.height ?? 0).toBeGreaterThanOrEqual(pageHeight - 1);
+  await page.mouse.wheel(0, pageHeight);
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Tests" })).toBeInViewport();
+});
