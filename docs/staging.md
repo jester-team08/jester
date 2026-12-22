@@ -57,7 +57,7 @@ STAGING_HOST=<ip> STAGING_KEY=~/.jester-staging/jester-staging.pem make deploy  
 STAGING_HOST=<ip> STAGING_KEY=... make deploy REF=v0.1.0-increment1                    # a tag
 ```
 The script sends `git archive` of the ref over SSH (the server needs no GitHub access), keeps
-`~/jester/.env`, rebuilds the containers and runs migrations when `backend/alembic.ini` exists.
+`~/jester/.env`, rebuilds the containers; the api container runs the migrations itself when it starts.
 Check: `https://jester.<ip>.sslip.io/health` and `cat ~/jester/REVISION` on the server.
 
 ## Saving credits
