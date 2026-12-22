@@ -75,10 +75,12 @@ class HttpTargetUrlChecker:
             return TargetUrlCheckResult(TargetCheckStatus.refused, None, "private_address")
         except httpx.TooManyRedirects:
             return TargetUrlCheckResult(TargetCheckStatus.refused, None, "connection")
-        except (httpx.ConnectError, httpx.NetworkError, httpx.ProtocolError) as exc:
-            return TargetUrlCheckResult(TargetCheckStatus.refused, None, _connect_reason(exc))
         except ssl.SSLError:
             return TargetUrlCheckResult(TargetCheckStatus.refused, None, "tls")
+        except httpx.TransportError as exc:
+            # ConnectError, NetworkError, ProtocolError, and also UnsupportedProtocol
+            # (a redirect to ftp:// or file://), which must not become a 500
+            return TargetUrlCheckResult(TargetCheckStatus.refused, None, _connect_reason(exc))
 
         if status >= 500:
             return TargetUrlCheckResult(TargetCheckStatus.refused, status, "server_error")
@@ -87,29 +89,45 @@ class HttpTargetUrlChecker:
         return TargetUrlCheckResult(TargetCheckStatus.passed, status, "ok")
 
     def _check_host(self, host: str) -> None:
-        host = host.lower()
+        host = host.lower().strip("[]")
         if host in self.trusted_hosts:
             return
-        if hosts.is_local_host(host):
+        if hosts.is_local_host(host) or host.endswith(_INTERNAL_SUFFIXES):
             raise _PrivateAddress(host)
         try:
-            ipaddress.ip_address(host.strip("[]"))
-            return  # a public IP literal needs no lookup
+            addresses = [str(ipaddress.ip_address(host))]  # an IP literal needs no lookup
         except ValueError:
-            pass
-        for address in self.resolver(host):
-            if hosts.is_local_host(address):
-                raise _PrivateAddress(host)
+            addresses = self.resolver(host)
+        # Every address must be public: not only private ranges but also shared (100.64/10),
+        # reserved, multicast, and IPv4-mapped IPv6 forms of these
+        if not addresses or not all(_is_public(a) for a in addresses):
+            raise _PrivateAddress(host)
+
+
+# mDNS and cloud-internal names (e.g. metadata.google.internal) are never a public site
+_INTERNAL_SUFFIXES = (".local", ".internal")
+
+
+def _is_public(address: str) -> bool:
+    ip = ipaddress.ip_address(address.split("%")[0])  # drop an IPv6 zone id
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return ip.is_global and not ip.is_multicast
 
 
 def _connect_reason(exc: Exception) -> str:
+    cause: BaseException | None = exc
+    while cause is not None:  # httpx wraps the ssl/socket error more than one level deep
+        if isinstance(cause, ssl.SSLError):
+            return "tls"
+        if isinstance(cause, socket.gaierror):
+            return "dns"
+        cause = cause.__cause__ or cause.__context__
     text = repr(exc).lower()
-    cause = exc.__cause__ or exc.__context__
-    if isinstance(cause, ssl.SSLError) or "ssl" in text or "certificate" in text:
+    if "ssl" in text or "certificate" in text:
         return "tls"
     if (
-        isinstance(cause, socket.gaierror)
-        or "name or service not known" in text
+        "name or service not known" in text
         or "nodename nor servname" in text
         or "getaddrinfo" in text
     ):

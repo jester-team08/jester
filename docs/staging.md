@@ -48,7 +48,8 @@ scp -i ~/.jester-staging/jester-staging.pem deploy/.env.staging.example ubuntu@<
 ssh -i ~/.jester-staging/jester-staging.pem ubuntu@<ip>   # then edit ~/jester/.env
 ```
 `CREDENTIAL_KEY`: `python -c "import secrets,base64;print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"`.
-S3 endpoint and keys stay empty: the instance role is used.
+S3 endpoint and keys stay empty: the instance role is used. `S3_REGION=eu-north-1` (the bucket's
+region). `FAULT_ENDPOINT` stays empty; set it to one endpoint name only for the SDD-ST-ERR-01 test.
 
 ## 4. Deploy (at least daily from 18 Dec)
 ```bash

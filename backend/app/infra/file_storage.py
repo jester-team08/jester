@@ -13,7 +13,7 @@ class S3FileStorage:
         endpoint_url: str | None = None,
         access_key: str | None = None,
         secret_key: str | None = None,
-        region: str = "eu-central-1",
+        region: str = "eu-north-1",
         client: object | None = None,
     ) -> None:
         import boto3
