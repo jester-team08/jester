@@ -11,6 +11,7 @@ import { ApiError, api, unwrap, uploadFixtureFile, type Test, type TestDefinitio
 import { useRefresh, useTest } from "@/lib/api/hooks";
 import { useAppState } from "@/lib/app-state";
 import { useErrorText } from "@/lib/errors";
+import { useFreshFormKey } from "@/lib/fresh-form";
 import { hasKey, useI18n } from "@/lib/i18n";
 import { targetDomain, validateTest } from "@/lib/validation";
 
@@ -293,8 +294,9 @@ function TestEditor({ test }: { test?: Test }) {
 export function CreateTestPage() {
   const { t } = useI18n();
   const { workspace } = useAppState();
+  const formKey = useFreshFormKey();
   if (!workspace) return <Spinner label={t("common.loading")} />;
-  return <TestEditor key={workspace.id} />;
+  return <TestEditor key={`${workspace.id}-${formKey}`} />;
 }
 
 export function EditTestPage() {
